@@ -1,1229 +1,371 @@
 <!DOCTYPE html>
-<html lang="id" class="dark scroll-smooth">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a1222">
-    <title>Portofolio Pengembang & Desainer | Pengalaman Interaktif 3D</title>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#eef4ff',
-                            100: '#dbe7ff',
-                            500: '#3d74d6',
-                            600: '#2f66d0',
-                            700: '#2757b3',
-                            cyan: '#7fb0ff',
-                            purple: '#7fb0ff'
-                        },
-                        navy: {
-                            950: '#0a1222',
-                            900: '#101c33',
-                            800: '#16253f'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                        mono: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- GSAP (animasi filter proyek) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-
-    <style>
-        :root { --ink:#0a1222; --panel:#101c33; --line:rgba(255,255,255,0.10); --accent:#7fb0ff; }
-        html { scroll-padding-top: 5rem; }
-        body {
-            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            background-color: var(--ink);
-            color: #e8edf5;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Kartu solid (nama kelas dipertahankan agar markup lama tetap bekerja) */
-        .glass-card { background: var(--panel); border: 1px solid var(--line); }
-        .glass-card-hover { transition: border-color .2s ease; }
-        .glass-card-hover:hover { border-color: rgba(127,176,255,0.45); }
-        .glass-nav { background: rgba(10,18,34,0.96); border-bottom: 1px solid var(--line); }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--ink); }
-        ::-webkit-scrollbar-thumb { background: #243553; border-radius: 4px; }
-
-        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
-            outline: 2px solid var(--accent); outline-offset: 2px;
-        }
-
-        /* Bingkai sertifikat & konten */
-        .cert-frame { aspect-ratio: 1286 / 909; }
-
-        /* Carousel proyek */
-        .carousel-track { scrollbar-width: none; -ms-overflow-style: none; }
-        .carousel-track::-webkit-scrollbar { display: none; }
-        .carousel-slide { scroll-snap-align: center; }
-        .frame-phone { aspect-ratio: 1464 / 1994; }
-        .frame-laptop { aspect-ratio: 16 / 9; }
-        .carousel-dot { width: 6px; height: 6px; border-radius: 9999px; background: rgba(255,255,255,0.4); transition: all .25s ease; }
-        .carousel-dot.active { width: 18px; background: #ffffff; }
-
-        /* Bagian terang (putih bersih) */
-        .section-light { background: #f5f7fb; color: #1b2740; }
-        .section-light .glass-card { background: #ffffff; border: 1px solid #dbe2ee; }
-        .section-light .glass-card-hover:hover { border-color: #1f56c4; }
-        .section-light .text-white { color: #0f1b33; }
-        .section-light .text-gray-300, .section-light .text-gray-400 { color: #4b5a73; }
-        .section-light .text-brand-cyan { color: #1f56c4; }
-        .section-light .group:hover .group-hover\:text-brand-cyan { color: #1f56c4; }
-        .section-light [class*="border-white"] { border-color: #dbe2ee; }
-        .section-light [class*="bg-black"] .text-white,
-        .section-light [class*="bg-black"].text-white,
-        .section-light [class*="bg-navy"].text-white { color: #ffffff; }
-        .section-light [class*="bg-black"] .text-brand-cyan { color: #ffffff; }
-        .section-light [class*="bg-navy"] { border-color: rgba(255,255,255,0.25); }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Irviean Yoga Mahardika | Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--ink:#0b1b3a;--blue:#2563eb;--blue-d:#1d4ed8;--sky:#60a5fa;--mist:#f3f7ff;--line:#dbe5f6;--mute:#55657f;--white:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+h1,h2,h3{font-family:Sora,'Plus Jakarta Sans',sans-serif;line-height:1.2;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:76rem;margin:0 auto;padding:0 1.5rem}
+section{padding:5.5rem 0}
+.alt{background:var(--mist)}
+.sec-h{margin-bottom:2.5rem;max-width:40rem}
+.sec-h h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:700}
+.sec-h p{color:var(--mute);margin-top:.6rem}
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:4.2rem;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:Sora;font-weight:700}
+.logo i{width:2rem;height:2rem;border-radius:.5rem;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.8rem}
+.menu{display:flex;gap:1.6rem;font-size:.9rem;font-weight:500;color:var(--mute)}
+.menu a{padding:.3rem 0;border-bottom:2px solid transparent;transition:.2s}
+.menu a:hover,.menu a.on{color:var(--blue);border-color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:.6rem;font-weight:600;font-size:.92rem;border:1px solid var(--blue);background:var(--blue);color:#fff;transition:.2s}
+.btn:hover{background:var(--blue-d);transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(37,99,235,.6)}
+.btn.o{background:#fff;color:var(--blue)}.btn.o:hover{background:var(--mist);box-shadow:none}
+#burger{display:none;background:none;border:0;font-size:1.3rem;color:var(--ink);padding:.4rem}
+#mm{display:none;background:#fff;border-top:1px solid var(--line);padding:.8rem 1.5rem;flex-direction:column}
+#mm a{padding:.7rem 0;color:var(--mute);font-weight:500}
+#mm.open{display:flex}
+@media(max-width:1023px){.menu,.nav .btn{display:none}#burger{display:block}}
+/* hero */
+.hero{position:relative;padding:8rem 0 5rem;overflow:hidden;background:linear-gradient(180deg,#fff,var(--mist))}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;border:1px solid var(--line);background:#fff;border-radius:99px;font-size:.82rem;color:var(--mute);margin-bottom:1.4rem}
+.badge b{width:.5rem;height:.5rem;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.hero small{display:block;color:var(--blue);font-weight:600;margin-bottom:.4rem}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.7rem);font-weight:800}
+.hero .role{font-size:1.15rem;font-weight:600;color:var(--blue);margin:.8rem 0 1rem;min-height:1.8rem}
+.hero .lead{color:var(--mute);max-width:34rem;margin-bottom:1.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.8rem}
+.soc{display:flex;gap:.6rem}
+.soc a{width:2.7rem;height:2.7rem;border:1px solid var(--line);background:#fff;border-radius:.6rem;display:grid;place-items:center;color:var(--mute);transition:.2s}
+.soc a:hover{color:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+.stats{display:flex;gap:2.2rem;margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.stats b{display:block;font-family:Sora;font-size:1.7rem;color:var(--blue)}
+.stats span{font-size:.82rem;color:var(--mute)}
+.stage{position:relative;display:grid;place-items:center;min-height:30rem}
+.stage:before{content:"";position:absolute;width:min(22rem,80%);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,var(--sky),var(--blue));opacity:.9}
+.idcard{position:relative;width:15.5rem;background:#fff;border:1px solid var(--line);border-radius:1.1rem;padding:.8rem;box-shadow:0 30px 60px -25px rgba(11,27,58,.45);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.idcard.drag{cursor:grabbing}.idcard.back{transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.idcard:before{content:"";position:absolute;top:-.9rem;left:50%;width:3.2rem;height:.7rem;margin-left:-1.6rem;border-radius:99px;background:var(--ink)}
+.idcard img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:.7rem;pointer-events:none}
+.idcard h3{font-size:1rem;margin-top:.8rem}
+.idcard p{font-size:.78rem;color:var(--mute)}
+.idcard .tag{display:inline-block;margin-top:.5rem;font-size:.72rem;font-weight:600;color:var(--blue);background:var(--mist);padding:.2rem .6rem;border-radius:99px}
+.hint{position:absolute;bottom:0;font-size:.78rem;color:var(--mute)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{min-height:26rem;order:-1}.hero{padding-top:6.5rem}}
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:1rem;transition:box-shadow .25s,border-color .25s}
+.card:hover{border-color:var(--sky);box-shadow:0 18px 40px -22px rgba(37,99,235,.45)}
+.tilt{transition:transform .15s ease-out,box-shadow .25s,border-color .25s;will-change:transform}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem}
+.about .card{padding:2rem}
+.about p{color:var(--mute);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.meta span,.chip{font-size:.78rem;font-weight:500;padding:.3rem .75rem;border-radius:99px;background:var(--mist);color:var(--blue-d);border:1px solid var(--line)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+.skills h3{font-size:1.05rem;margin-bottom:.8rem}
+.skills .chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.skills .chip{display:inline-flex;gap:.5rem;align-items:center;font-size:.85rem;padding:.5rem .9rem;transition:.2s;cursor:default}
+.skills .chip:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
+@media(max-width:800px){.about,.skills{grid-template-columns:1fr}}
+/* filter + projects */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.filters button{padding:.5rem 1.1rem;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--mute);font-weight:500;font-size:.88rem;transition:.2s}
+.filters button:hover{border-color:var(--blue);color:var(--blue)}
+.filters button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+@media(max-width:1000px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.grid3,.grid2{grid-template-columns:1fr}}
+.pc{overflow:hidden;display:flex;flex-direction:column}
+.pc.hide{display:none}
+.pc.pop{animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
+.car{position:relative;background:var(--mist)}
+.trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trk::-webkit-scrollbar{display:none}
+.trk>div{flex:0 0 100%;scroll-snap-align:center}
+.trk img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.phone .trk{aspect-ratio:1464/1994}.lap .trk{aspect-ratio:16/9}
+.arr{position:absolute;top:50%;translate:0 -50%;width:2rem;height:2rem;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:2}
+.arr.l{left:.5rem}.arr.r{right:.5rem}
+.dots{position:absolute;bottom:.6rem;left:50%;translate:-50% 0;display:flex;gap:.3rem;z-index:2}
+.dots i{width:.4rem;height:.4rem;border-radius:99px;background:rgba(255,255,255,.7);box-shadow:0 0 3px rgba(0,0,0,.4);transition:.25s}
+.dots i.on{width:1.1rem;background:var(--blue)}
+.ptag{position:absolute;top:.8rem;right:.8rem;z-index:2;background:#fff;color:var(--blue);font-size:.75rem;font-weight:600;padding:.25rem .7rem;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.pb{padding:1.4rem;display:flex;flex-direction:column;flex:1}
+.pb h3{font-size:1.15rem;margin-bottom:.5rem}
+.pb p{font-size:.88rem;color:var(--mute);flex:1}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-top:1rem;flex-wrap:wrap}
+.pf div{display:flex;gap:.4rem;flex-wrap:wrap}
+.pf a{color:var(--blue);font-weight:600;font-size:.86rem;display:flex;gap:.4rem;align-items:center}.pf a:hover{text-decoration:underline}
+/* certs/orgs */
+.frame{position:relative;aspect-ratio:1286/909;border-radius:.7rem;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;margin-bottom:1rem}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.frame:hover img{transform:scale(1.05)}
+.frame em{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,27,58,.55);color:#fff;font-style:normal;font-size:.85rem;font-weight:600;opacity:0;transition:.25s}
+.frame:hover em{opacity:1}
+.ci{padding:1.1rem}.ci h3{font-size:.98rem;margin-bottom:.3rem}.ci p{font-size:.8rem;color:var(--mute)}
+.ci .v{margin-top:.7rem;color:var(--blue);font-size:.78rem;font-weight:600;display:flex;justify-content:space-between}
+.org{padding:1.5rem}.org h3{font-size:1.2rem}.org .r{color:var(--blue);font-weight:600;font-size:.9rem;margin:.3rem 0 .7rem}.org p{font-size:.88rem;color:var(--mute)}
+/* konten */
+.gsa{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center;padding:1.6rem;margin-bottom:2rem}
+.gsa img{width:9rem;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:.8rem}
+.gsa p{color:var(--mute);font-size:.92rem}.gsa h3{margin-bottom:.5rem}
+@media(max-width:600px){.gsa{grid-template-columns:1fr}.gsa img{width:7rem}}
+.mas{columns:4;column-gap:1.2rem}
+@media(max-width:1000px){.mas{columns:3}}@media(max-width:700px){.mas{columns:2;column-gap:.8rem}}
+.kc{break-inside:avoid;margin-bottom:1.2rem;overflow:hidden}
+.kc .frame{margin:0;border:0;border-radius:0;aspect-ratio:var(--r)}
+.kc div.t{padding:.8rem}.kc b{font-size:.8rem;display:block;line-height:1.35}.kc span{font-size:.72rem;color:var(--blue);font-weight:600}
+.more{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.5rem}
+/* contact */
+.contact{max-width:44rem;margin:0 auto;padding:2.6rem;text-align:center}
+.contact h2{font-size:1.8rem;margin-bottom:.6rem}.contact>p{color:var(--mute);margin-bottom:2rem}
+form{text-align:left;display:grid;gap:1.1rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}@media(max-width:600px){.two{grid-template-columns:1fr}.contact{padding:1.6rem}}
+label{font-size:.82rem;font-weight:600;display:block;margin-bottom:.4rem}
+input,textarea{width:100%;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.6rem;font:inherit;background:var(--mist);transition:.2s}
+input:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.msg{display:none;margin-top:1rem;padding:.9rem;border-radius:.6rem;font-size:.88rem;text-align:center}
+.msg.ok{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}.msg.er{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}.msg.show{display:block}
+footer{background:var(--ink);color:#b9c6e0;padding:1.6rem 0;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:70;background:rgba(11,27,58,.9);backdrop-filter:blur(6px);display:none;place-items:center;padding:1.5rem}
+#lb.open{display:grid}
+#lb figure{display:flex;flex-direction:column;align-items:center;max-width:70rem}
+#lb img{max-height:80vh;width:auto;border-radius:.6rem;background:#fff}
+#lb figcaption{color:#dbe5f6;margin-top:.8rem;font-size:.88rem;text-align:center}
+#lb button{position:absolute;top:1rem;right:1rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#fff;color:var(--ink)}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
-<body class="selection:bg-brand-500 selection:text-white">
-
-    <!-- Navigation Bar -->
-    <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
-        <div class="w-full max-w-[110rem] mx-auto px-6 lg:px-8 py-4 flex justify-between items-center gap-6 xl:gap-10">
-            <a href="#" class="text-base 2xl:text-lg font-bold tracking-wider text-white flex items-center gap-2 group shrink-0 whitespace-nowrap">
-                <span class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-mono font-black text-sm group-hover:scale-105 transition-transform shrink-0">
-                    &lt;/&gt;
-                </span>
-                <span class="font-mono whitespace-nowrap">
-                    <span class="hidden 2xl:inline">Portofolio Irviean Yoga Mahardika</span>
-                    <span class="2xl:hidden">Irviean</span><span class="text-brand-cyan">.dev</span>
-                </span>
-            </a>
-
-            <!-- Desktop Menu -->
-            <nav class="hidden lg:flex flex-1 justify-center items-center gap-4 xl:gap-6 2xl:gap-8 text-sm font-medium text-gray-300 whitespace-nowrap">
-                <a href="#about" class="hover:text-brand-cyan transition-colors">Tentang Saya</a>
-                <a href="#skills" class="hover:text-brand-cyan transition-colors">Keahlian</a>
-                <a href="#projects" class="hover:text-brand-cyan transition-colors">Proyek</a>
-                <a href="#organization" class="hover:text-brand-cyan transition-colors">Organisasi</a>
-                <a href="#content" class="hover:text-brand-cyan transition-colors">Konten</a>
-                <a href="#certifications" class="hover:text-brand-cyan transition-colors">Sertifikasi</a>
-                <a href="#contact" class="hover:text-brand-cyan transition-colors">Kontak</a>
-            </nav>
-
-            <div class="flex items-center gap-4 shrink-0 lg:ml-2">
-                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-md bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium hover:opacity-90 transition-all whitespace-nowrap">
-                    <span>Hubungi Saya</span>
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
-                
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="lg:hidden text-gray-300 hover:text-white p-2">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Navigation Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden glass-card border-t border-gray-800 px-6 py-4 flex flex-col gap-4 text-gray-300">
-            <a href="#about" class="mobile-link hover:text-brand-cyan transition-colors py-1">Tentang Saya</a>
-            <a href="#skills" class="mobile-link hover:text-brand-cyan transition-colors py-1">Keahlian</a>
-            <a href="#projects" class="mobile-link hover:text-brand-cyan transition-colors py-1">Proyek</a>
-            <a href="#organization" class="mobile-link hover:text-brand-cyan transition-colors py-1">Organisasi</a>
-            <a href="#content" class="mobile-link hover:text-brand-cyan transition-colors py-1">Konten</a>
-            <a href="#certifications" class="mobile-link hover:text-brand-cyan transition-colors py-1">Sertifikasi</a>
-            <a href="#contact" class="mobile-link hover:text-brand-cyan transition-colors py-1">Kontak</a>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="min-h-[85vh] flex items-center relative pt-32 pb-20 px-6">
-        <div class="w-full max-w-7xl mx-auto">
-            <div class="max-w-3xl">
-                <p class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/15 text-sm text-gray-300 mb-8">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    Mencari kesempatan magang · Terbuka untuk kolaborasi
-                </p>
-
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-white mb-6">
-                    Membangun aplikasi dan website yang modern dan kreatif
-                </h1>
-
-                <p class="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-2xl mb-10">
-                    <span class="font-semibold text-white">Irviean Yoga Mahardika</span>, mahasiswa D4 Teknologi Rekayasa Multimedia di Politeknik Negeri Media Kreatif. Saya mengembangkan web, aplikasi mobile, dan media digital.
-                </p>
-
-                <div class="flex flex-wrap items-center gap-4 mb-12">
-                    <a href="#projects" class="px-6 py-3 rounded-md bg-brand-600 hover:bg-brand-700 text-white font-semibold transition-colors">Lihat Karya Saya</a>
-                    <a href="#contact" class="px-6 py-3 rounded-md border border-white/25 text-white font-semibold hover:bg-white/5 transition-colors">Hubungi Saya</a>
-                </div>
-
-                <div class="flex items-center gap-3 text-lg">
-                    <a href="https://github.com/Irviean" target="_blank" aria-label="GitHub" class="w-11 h-11 rounded-md border border-white/15 flex items-center justify-center text-gray-300 hover:text-white hover:border-brand-cyan transition-colors"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/irviean-yoga-mahardika-3698bb34b" target="_blank" aria-label="LinkedIn" class="w-11 h-11 rounded-md border border-white/15 flex items-center justify-center text-gray-300 hover:text-white hover:border-brand-cyan transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="https://www.instagram.com/irvieann_?stkn=MXdqc25kcHV0MW1qZw==" target="_blank" aria-label="Instagram" class="w-11 h-11 rounded-md border border-white/15 flex items-center justify-center text-gray-300 hover:text-white hover:border-brand-cyan transition-colors"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="mailto:yogam3091@gmail.com" aria-label="Email" class="w-11 h-11 rounded-md border border-white/15 flex items-center justify-center text-gray-300 hover:text-white hover:border-brand-cyan transition-colors"><i class="fa-solid fa-envelope"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About & Skills Bento Grid Section -->
-    <section id="about" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
-        <div class="mb-12 pb-4 border-b border-white/10">
-            <h2 class="text-3xl sm:text-4xl font-bold text-white">Tentang Saya & Kemampuan</h2>
-        </div>
-
-        <!-- Bento Grid Layout -->
-        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            
-            <!-- Bento Box 1: Bio (2 cols) -->
-            <div class="md:col-span-2 glass-card glass-card-hover rounded-lg p-8 flex flex-col justify-between">
-                <div>
-                    <h3 class="text-2xl font-bold mb-4 text-white">Pengembang Full-Stack Kreatif & Antusias Web 3D</h3>
-                    <p class="text-gray-400 leading-relaxed mb-6 text-justify">
-                        Saya Irviean Yoga Mahardika, mahasiswa aktif semester 5 Program Studi D4 Teknologi Rekayasa Multimedia di Politeknik Negeri Media Kreatif. Berfokus pada persimpangan antara Teknologi Informasi, Jaringan Komputer, dan Media Digital Interaktif, saya menggabungkan fondasi rekayasa teknis dengan kreativitas berbasis industri. Pengalaman aktif sebagai Google Student Ambassador 2026 memperkuat kemampuan saya dalam mengelola alur kerja proyek, beradaptasi dengan teknologi baru, serta membangun komunikasi tim yang efektif. Didukung oleh sertifikasi dari Dicoding dan pemahaman jaringan melalui Cisco Networking Academy serta penguasaan Git/GitHub, saya siap membawa semangat belajar, kedisiplinan, dan kemampuan pemecahan masalah untuk berkontribusi langsung pada program magang di perusahaan Anda.
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-400">
-                    <span>Berbasis di Bogor, Indonesia</span>
-                    <span>•</span>
-                    <span>Terbuka untuk Magang & Kolaborasi</span>
-                </div>
-            </div>
-
-            <!-- Foto profil -->
-            <div class="md:col-span-1 lg:col-span-2 glass-card rounded-md p-4 flex flex-col items-center justify-center">
-                <div class="w-full max-w-sm">
-                    <div class="relative w-full aspect-[4/5] rounded-md overflow-hidden border border-white/10 mb-4">
-                        <img id="profile-img" src="img/Gemini_Generated_Image_poeprqpoeprqpoep.jfif" alt="Foto Profil Irviean Yoga Mahardika" class="w-full h-full object-cover object-top">
-                    </div>
-                    <p class="text-center text-sm font-bold text-white">Irviean Yoga Mahardika</p>
-                    <p class="text-center text-xs text-brand-cyan">Full Stack Developer</p>
-                </div>
-            </div>
-
-            <!-- Keahlian & Tools -->
-            <div id="skills" class="md:col-span-3 lg:col-span-4 glass-card rounded-md p-8">
-                <div class="grid md:grid-cols-2 gap-10">
-                    <div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Keahlian</h3>
-                        <ul class="divide-y divide-white/10 text-sm">
-                        <li class="flex items-center gap-3 py-3 text-gray-300"><i class="fa-solid fa-mobile-screen-button w-5 text-center text-brand-cyan"></i>Application Development</li>
-                        <li class="flex items-center gap-3 py-3 text-gray-300"><i class="fa-solid fa-robot w-5 text-center text-brand-cyan"></i>AI-Assisted Development</li>
-                        <li class="flex items-center gap-3 py-3 text-gray-300"><i class="fa-solid fa-globe w-5 text-center text-brand-cyan"></i>Web Development</li>
-                        <li class="flex items-center gap-3 py-3 text-gray-300"><i class="fa-solid fa-film w-5 text-center text-brand-cyan"></i>Editing Video</li>
-                        <li class="flex items-center gap-3 py-3 text-gray-300"><i class="fa-solid fa-video w-5 text-center text-brand-cyan"></i>Videographer</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Tools</h3>
-                        <ul class="divide-y divide-white/10 text-sm">
-                        <li class="flex items-center gap-3 py-3 text-gray-300"><i class="fa-solid fa-code w-5 text-center text-brand-cyan"></i>Visual Studio Code</li>
-                        <li class="flex items-center gap-3 py-3 text-gray-300"><i class="fa-solid fa-server w-5 text-center text-brand-cyan"></i>XAMPP</li>
-                        <li class="flex items-center gap-3 py-3 text-gray-300"><i class="fa-brands fa-figma w-5 text-center text-brand-cyan"></i>Figma</li>
-                        <li class="flex items-center gap-3 py-3 text-gray-300"><i class="fa-solid fa-pen-ruler w-5 text-center text-brand-cyan"></i>Canva</li>
-                        <li class="flex items-center gap-3 py-3 text-gray-300"><i class="fa-solid fa-scissors w-5 text-center text-brand-cyan"></i>CapCut</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Projects Section (DIROMBAK: carousel mockup asli, deskripsi, link GitHub/Google Drive) -->
-    <section id="projects" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 pb-4 border-b border-white/10">
-            <div>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white">Proyek Pilihan</h2>
-            </div>
-
-            <!-- Category Filters (DITAMBAH: Desain & Game) -->
-            <div class="flex flex-wrap gap-2 mt-6 md:mt-0">
-                <button class="filter-btn active px-4 py-2 rounded-md text-sm font-medium glass-card border-brand-500 text-white transition-all" data-filter="all">Semua Proyek</button>
-                <button class="filter-btn px-4 py-2 rounded-md text-sm font-medium glass-card text-gray-400 hover:text-white transition-all" data-filter="website">Website</button>
-                <button class="filter-btn px-4 py-2 rounded-md text-sm font-medium glass-card text-gray-400 hover:text-white transition-all" data-filter="aplikasi">Aplikasi</button>
-                <button class="filter-btn px-4 py-2 rounded-md text-sm font-medium glass-card text-gray-400 hover:text-white transition-all" data-filter="game">Game</button>
-                <button class="filter-btn px-4 py-2 rounded-md text-sm font-medium glass-card text-gray-400 hover:text-white transition-all" data-filter="video">Video</button>
-            </div>
-        </div>
-
-        <!-- Project Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
-
-            <!-- ============ PROJECT 1: PAWITRA BUDAYA (Mobile, sudah hosting -> GitHub) ============ -->
-            <div class="project-card glass-card glass-card-hover rounded-lg overflow-hidden group" data-category="aplikasi">
-                <div class="proyek-carousel relative">
-                    <div class="carousel-track frame-phone flex overflow-x-auto snap-x snap-mandatory">
-                        <!-- PETUNJUK: taruh 10 gambar mockup Pawitra di folder img/proyek/pawitra/ dengan nama file sama seperti di bawah -->
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/awal.jpg" alt="Pawitra - Halaman Awal" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/regis.jpg" alt="Pawitra - Registrasi" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/lgin.jpg" alt="Pawitra - Login" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/materi.jpg" alt="Pawitra - Materi Budaya" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/detail.jpg" alt="Pawitra - Detail Wayang Kulit" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/kuis.jpg" alt="Pawitra - Kuis Budaya" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/kalku.jpg" alt="Pawitra - Kalkulator Weton" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/ttl.jpg" alt="Pawitra - Pilih Tanggal Lahir" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/profil-saya.jpg" alt="Pawitra - Profil Saya" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/edit.jpg" alt="Pawitra - Edit Profil" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                    </div>
-                    <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                    <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-right text-xs"></i></button>
-                    <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"></div>
-                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-mono bg-navy-950/85 border border-white/20 text-white backdrop-blur-md z-10">Aplikasi</span>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">Aplikasi Edukasi Budaya Pawitra</h3>
-                    <p class="text-gray-400 text-sm mb-4 text-justify">Pawitra Budaya adalah aplikasi media digital interaktif berbasis mobile dan web yang dirancang untuk mengenalkan serta melestarikan kekayaan budaya lokal, khususnya budaya Jawa, kepada generasi muda. Dikembangkan menggunakan framework Flutter dan bahasa Dart, aplikasi ini menggabungkan materi edukasi visual seperti Aksara Jawa, Wayang, dan Gamelan dengan fitur interaktif seperti kuis evaluasi real-time, kalkulator Kalender Weton Jawa, serta integrasi Quotable API untuk kutipan bijak dinamis. Dipercantik dengan antarmuka tematik bernuansa Brown Dark dan Gold serta latar audio Gending Jawa, Pawitra Budaya menghadirkan pengalaman belajar budaya yang imersif, modern, dan responsif di berbagai perangkat.</p>
-                    <div class="flex items-center justify-between">
-                        <div class="flex gap-2">
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Flutter</span>
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Mobile</span>
-                        </div>
-                        <!-- PETUNJUK: ganti href di bawah dengan link repo GitHub Pawitra yang sudah kamu hosting -->
-                        <a href="https://irviean.github.io/Pawitra-Budaya/" target="_blank" class="text-brand-cyan hover:text-white text-sm font-semibold flex items-center gap-1.5">
-                            <i class="fa-brands fa-github"></i> <span>Buka di GitHub</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ============ PROJECT 2: STAYEASE (Web, -> Google Drive) ============ -->
-            <div class="project-card glass-card glass-card-hover rounded-lg overflow-hidden group" data-category="website">
-                <div class="proyek-carousel relative">
-                    <div class="carousel-track frame-laptop flex overflow-x-auto snap-x snap-mandatory">
-                        <!-- PETUNJUK: taruh 22 gambar mockup StayEase di folder img/proyek/stayease/ dengan nama file sama seperti di bawah -->
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/01-Beranda11.jpg" alt="StayEase - Beranda" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/02-Beranda-Hero12.jpg" alt="StayEase - Beranda Hero" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/03-Login13.jpg" alt="StayEase - Login" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/04. register14.jpg" alt="StayEase - Register" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/05-Pesanan-Saya15.jpg" alt="StayEase - Pesanan Saya" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/konfirmasi pembayaran 16.jpg" alt="StayEase - Konfirmasi Pembayaran" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/07-Profile-Akun17.jpg" alt="StayEase - Profile Akun" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/08-Profile-Info18.jpg" alt="StayEase - Profile Info" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/09-Tentang-Kami-a19.jpg" alt="StayEase - Tentang Kami a" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/10-Tentang-Kami-b20.jpg" alt="StayEase - Tentang Kami b" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/11-Tentang-Kami-c21.jpg" alt="StayEase - Tentang Kami c" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/12-Tentang-Kami-d22.jpg" alt="StayEase - Tentang Kami d" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/13-Hubungi-Kami-a23.jpg" alt="StayEase - Hubungi Kami a" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/14-Hubungi-Kami-b24.jpg" alt="StayEase - Hubungi Kami b" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/15-Form-Refund-a25.jpg" alt="StayEase - Form Refund a" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/16-Form-Refund-b26.jpg" alt="StayEase - Form Refund b" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/17-Form-Refund-c27.jpg" alt="StayEase - Form Refund c" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/18-Syarat-Refund-a28.jpg" alt="StayEase - Syarat Refund a" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/19-Syarat-Refund-b29.jpg" alt="StayEase - Syarat Refund b" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/refund 30.jpg" alt="StayEase - Syarat Refund c" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/21-Syarat-Refund-d31.jpg" alt="StayEase - Syarat Refund d" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/22-Footer32.jpg" alt="StayEase - Footer" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                    </div>
-                    <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                    <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-right text-xs"></i></button>
-                    <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"></div>
-                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-mono bg-navy-950/85 border border-white/20 text-white backdrop-blur-md z-10">Website</span>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">StayEase</h3>
-                    <p class="text-gray-400 text-sm mb-4 text-justify">StayEase adalah aplikasi pemesanan akomodasi dan manajemen penginapan berbasis web yang dikembangkan menggunakan framework Laravel. Aplikasi ini dirancang untuk memberikan pengalaman reservasi kamar yang praktis dan intuitif, memungkinkan pengguna menjelajahi berbagai pilihan kamar, memfilter berdasarkan fasilitas, serta melihat transparansi harga secara real-time. Memanfaatkan keandalan backend Laravel dalam mengelola basis data dan sistem transaksi yang aman, StayEase menghadirkan solusi reservasi digital yang efisien dari eksplorasi awal hingga tahap konfirmasi pemesanan.</p>
-                    <div class="flex items-center justify-between">
-                        <div class="flex gap-2">
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Web</span>
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">UI/UX</span>
-                        </div>
-                        <!-- PETUNJUK: ganti href di bawah dengan link Google Drive hasil StayEase -->
-                        <a href="https://drive.google.com/drive/folders/1GrzaBLcCH3EzQN6Sf6ua26W3wv7kPlgx?hl=ID" target="_blank" class="text-brand-cyan hover:text-white text-sm font-semibold flex items-center gap-1.5">
-                            <i class="fa-brands fa-google-drive"></i> <span>Lihat di Google Drive</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ============ PROJECT 3: TEE.WORKS (3D/Web, sudah hosting -> GitHub) ============ -->
-            <div class="project-card glass-card glass-card-hover rounded-lg overflow-hidden group" data-category="website">
-                <div class="proyek-carousel relative">
-                    <div class="carousel-track frame-laptop flex overflow-x-auto snap-x snap-mandatory">
-                        <!-- PETUNJUK: taruh 4 gambar mockup Tee.Works di folder img/proyek/teeworks/ dengan nama file sama seperti di bawah -->
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/01-Beranda.jpg" alt="Tee.Works - Beranda" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/02-Collection.jpg" alt="Tee.Works - Collection" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/03-About.jpg" alt="Tee.Works - About" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/04-Contact.jpg" alt="Tee.Works - Contact" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                    </div>
-                    <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                    <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-right text-xs"></i></button>
-                    <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"></div>
-                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-mono bg-navy-950/85 border border-white/20 text-white backdrop-blur-md z-10">Website</span>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">Tee.Works Brand Showcase 3D</h3>
-                    <p class="text-gray-400 text-sm mb-4 text-justify">TEE.WORKS merupakan proyek pengembangan platform web dan katalog digital yang dibangun untuk menampilkan koleksi pakaian secara modern, fungsional, dan berorientasi pada pengalaman visual pengguna (visual-driven user experience). Mengusung pendekatan desain UI/UX yang minimalis namun penuh karakter, platform ini dirancang untuk memaksimalkan presentasi setiap produk melalui tata letak (layout) yang dinamis, interaktivitas galeri, serta alur eksplorasi yang mulus bagi pengunjung.</p>
-                    <div class="flex items-center justify-between">
-                        <div class="flex gap-2">
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Html</span>
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Css</span>
-                        </div>
-                        <!-- PETUNJUK: ganti href di bawah dengan link repo GitHub Tee.Works yang sudah kamu hosting -->
-                        <a href="https://irviean.github.io/tee.worksweb/" target="_blank" class="text-brand-cyan hover:text-white text-sm font-semibold flex items-center gap-1.5">
-                            <i class="fa-brands fa-github"></i> <span>Buka di GitHub</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ============ PROJECT 4: MAHASISWACOLLAB (Mobile -> GitHub) ============ -->
-            <div class="project-card glass-card glass-card-hover rounded-lg overflow-hidden group" data-category="aplikasi">
-                <div class="proyek-carousel relative">
-                    <div class="carousel-track frame-phone flex overflow-x-auto snap-x snap-mandatory">
-                        <!-- PETUNJUK: taruh 10 gambar mockup MahasiswaCollab di folder img/proyek/mahasiswa-collab/ dengan nama file sama seperti di bawah -->
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/01-Splash-Screen.jpg" alt="MahasiswaCollab - Splash Screen" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/02-Welcome-Page.jpg" alt="MahasiswaCollab - Welcome Page" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/03-Login.jpg" alt="MahasiswaCollab - Login" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/04-Register.jpg" alt="MahasiswaCollab - Register" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/05-Beranda.jpg" alt="MahasiswaCollab - Beranda" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/06-Detail-Proyek.jpg" alt="MahasiswaCollab - Detail Proyek" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/07-Opsi-Proyek.jpg" alt="MahasiswaCollab - Opsi Proyek" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/08-Edit-Kolaborasi.jpg" alt="MahasiswaCollab - Edit Kolaborasi" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/09-Profil-Saya.jpg" alt="MahasiswaCollab - Profil Saya" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/10-Edit-Profil.jpg" alt="MahasiswaCollab - Edit Profil" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                    </div>
-                    <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                    <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-right text-xs"></i></button>
-                    <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"></div>
-                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-mono bg-navy-950/85 border border-white/20 text-white backdrop-blur-md z-10">Mobile App</span>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">MahasiswaCollab</h3>
-                    <p class="text-gray-400 text-sm mb-4 text-justify">Mahasiswacollab adalah aplikasi mobile berbasis Android yang dikembangkan menggunakan Android Studio dan bahasa pemrogramam Kotlin, dirancang untuk memfasilitasi kolaborasi dan pembentukan tim antar mahasiswa lintas program studi. Melalui antarmuka yang intuitif dan responsif, aplikasi ini memungkinkan pengguna menemukan mitra proyek akademis, mempublikasikan ide, serta berbagi keahlian secara terstruktur. Mahasiswacollab hadir sebagai solusi wadah jejaring akademik digital untuk mendorong inovasi dan kerja sama tim di lingkungan perguruan tinggi.</p>
-                    <div class="flex items-center justify-between">
-                        <div class="flex gap-2">
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Mobile</span>
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Android Studio</span>
-                        </div>
-                        <!-- PETUNJUK: ganti href di bawah dengan link repo GitHub MahasiswaCollab -->
-                        <a href="https://github.com/Irviean/MAHASISWA-COLLAB" target="_blank" class="text-brand-cyan hover:text-white text-sm font-semibold flex items-center gap-1.5">
-                            <i class="fa-brands fa-github"></i> <span>Buka di GitHub</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ============ PROJECT 5: ECO-SORT GAME (Game -> Google Drive) ============ -->
-            <div class="project-card glass-card glass-card-hover rounded-lg overflow-hidden group" data-category="game">
-                <div class="proyek-carousel relative">
-                    <div class="carousel-track frame-laptop flex overflow-x-auto snap-x snap-mandatory">
-                        <!-- PETUNJUK: taruh gambar mockup EcoSort di folder img/proyek/ecosort/ dengan nama file sama seperti di bawah. Tambahkan slide lain di sini jika ada mockup tambahan -->
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/EcoSort-Game-Mockup.jpg" alt="Eco-Sort - Gameplay" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                    </div>
-                    <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                    <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-right text-xs"></i></button>
-                    <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"></div>
-                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-mono bg-navy-950/85 border border-white/20 text-white backdrop-blur-md z-10">Game</span>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">Eco-Sort</h3>
-                    <p class="text-gray-400 text-sm mb-4 text-justify">Eco Sort Game adalah gim edukasi interaktif yang dikembangkan menggunakan game engine Unity, dirancang untuk meningkatkan kesadaran lingkungan melalui mekanisme pemilahan sampah yang menyenangkan. Menggabungkan kontrol yang responsif, elemen visual interaktif, dan sistem skor dinamis, gim ini mengajak pemain memilah berbagai jenis sampah—seperti organik, anorganik, dan B3—ke dalam kategori yang tepat. Eco Sort Game menghadirkan pengalaman belajar yang edukatif, imersif, dan adaptif untuk dimainkan di berbagai perangkat.</p>
-                    <div class="flex items-center justify-between">
-                        <div class="flex gap-2">
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Game</span>
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Unity</span>
-                        </div>
-                        <!-- PETUNJUK: ganti href di bawah dengan link Google Drive hasil/build game Eco-Sort -->
-                        <a href="https://drive.google.com/drive/folders/1dUZRm0gYOuJkC_WuhpnTnkutCkq6H5PH?usp=sharing" target="_blank" class="text-brand-cyan hover:text-white text-sm font-semibold flex items-center gap-1.5">
-                            <i class="fa-brands fa-google-drive"></i> <span>Lihat di Google Drive</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ============ PROJECT 6: VIDEO MICROTEACHING LIDM 2025 (Video -> YouTube) ============ -->
-            <div class="project-card glass-card glass-card-hover rounded-lg overflow-hidden group" data-category="video">
-                <div class="proyek-carousel relative">
-                    <div class="carousel-track frame-laptop flex overflow-x-auto snap-x snap-mandatory">
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/01-Microteaching-LIDM2025.jpg" alt="Video - Microteaching LIDM 2025" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                    </div>
-                    <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                    <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-right text-xs"></i></button>
-                    <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"></div>
-                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-mono bg-navy-950/85 border border-white/20 text-white backdrop-blur-md z-10">Video</span>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">Microteaching LIDM 2025</h3>
-                    <p class="text-gray-400 text-sm mb-4 text-justify">LIDM 2025 - Microteaching Digital (Edukasi Kesehatan Mata) adalah proyek karya media pembelajaran digital interaktif yang dirancang untuk Lomba Inovasi Digital Mahasiswa (LIDM) 2025 pada divisi Microteaching Digital. Karya ini berfokus pada penyampaian materi edukasi kesehatan panca indra mata bagi peserta didik dengan pendekatan pengajaran yang menyenangkan, interaktif, dan berbasis media multimedia. Menggabungkan stimulasi visual, animasi studi kasus bahaya penggunaan gadget berlebihan, pengenalan anatomi mata, hingga aturan durasi layar, proyek ini menghadirkan pengalaman belajar yang partisipatif, integratif, serta berorientasi pada pembentukan kebiasaan hidup sehat sejak dini.</p>
-                    <div class="flex items-center justify-between">
-                        <div class="flex gap-2">
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Video</span>
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">CapCut</span>
-                        </div>
-                        <!-- PETUNJUK: ganti href di bawah dengan link YouTube video Microteaching LIDM 2025 -->
-                        <a href="https://youtu.be/usesCC13_Jk" target="_blank" class="text-brand-cyan hover:text-white text-sm font-semibold flex items-center gap-1.5">
-                            <i class="fa-brands fa-youtube"></i> <span>Tonton di YouTube</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ============ PROJECT 7: VIDEO AMIN YANG BERBEDA (Video -> YouTube) ============ -->
-            <div class="project-card glass-card glass-card-hover rounded-lg overflow-hidden group" data-category="video">
-                <div class="proyek-carousel relative">
-                    <div class="carousel-track frame-laptop flex overflow-x-auto snap-x snap-mandatory">
-                        <div class="carousel-slide w-full h-full shrink-0 flex items-center justify-center bg-black/30"><img src="img/02-AminYangBerbeda-Iranali.jpg" alt="Video - Amin Yang Berbeda" class="w-full h-full object-cover cursor-pointer" onclick="openImage(this.src, this.alt)"></div>
-                    </div>
-                    <button class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                    <button class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10"><i class="fa-solid fa-chevron-right text-xs"></i></button>
-                    <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10"></div>
-                    <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-mono bg-navy-950/85 border border-white/20 text-white backdrop-blur-md z-10">Video</span>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">Amin Yang Berbeda</h3>
-                    <p class="text-gray-400 text-sm mb-4 text-justify">AMIN YANG BERBEDA - Film Pendek adalah karya naratif audio-visual yang mengisahkan tentang dinamika toleransi, perbedaan keyakinan, dan nilai kemanusiaan di tengah ritme kehidupan perkotaan. Menggabungkan sinematografi yang natural, penyuntingan gambar yang hangat, serta penceritaan berbasis dialog emosional, film pendek ini mengeksplorasi perjalanan dua individu yang memiliki cara berdoa dan sudut pandang berbeda namun tetap saling menghormati. Proyek ini menampilkan perpaduan antara aspek teknik produksi multimedia, perancangan skenario, dan storytelling visual yang bermakna mendalam.</p>
-                    <div class="flex items-center justify-between">
-                        <div class="flex gap-2">
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Video</span>
-                            <span class="text-xs font-mono px-2 py-1 rounded glass-card text-gray-300">Videografer</span>
-                        </div>
-                        <!-- PETUNJUK: ganti href di bawah dengan link YouTube video Amin Yang Berbeda -->
-                        <a href="https://youtu.be/uB3YiOr5h9A" target="_blank" class="text-brand-cyan hover:text-white text-sm font-semibold flex items-center gap-1.5">
-                            <i class="fa-brands fa-youtube"></i> <span>Tonton di YouTube</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <div class="section-light">
-    <!-- Organizational Contributions Section -->
-    <section id="organization" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
-        <div class="mb-12 pb-4 border-b border-white/10">
-            <h2 class="text-3xl sm:text-4xl font-bold text-white">Organisasi & Kepemimpinan</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <!-- Org Card 1 -->
-            <div class="glass-card glass-card-hover rounded-lg p-6 md:p-8 group flex flex-col justify-between">
-                <div>
-                    <!-- Slot Gambar Kontribusi Organisasi 1 (klik = pratinjau) -->
-                    <div onclick="openImage('img/1790080801050.jpg', 'Google Student Ambassador (GSA) - Certificate of Participation 2026')" class="cert-frame relative w-full rounded-md overflow-hidden mb-6 border border-white/10 group-hover:border-brand-500/50 transition-colors cursor-pointer">
-                        <img src="img/1790080801050.jpg" alt="Google Student Ambassador 2026" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2 text-white">
-                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-brand-cyan"></i>
-                            <span class="text-sm font-semibold">Klik untuk Pratinjau</span>
-                        </div>
-                        <span class="absolute bottom-3 left-3 text-xs font-mono px-3 py-1 rounded-full bg-navy-950/85 border border-white/20 text-white backdrop-blur-md">2026</span>
-                    </div>
-                    
-                    <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">Google Student Ambassador (GSA)</h3>
-                    <p class="text-sm font-semibold text-brand-cyan mb-4">Duta Mahasiswa Google 2026 Untuk Politeknik Negeri Media Kreatif</p>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6 text-justify">
-                        Meraih Sertifikat Partisipasi atas kontribusi sebagai Google Student Ambassador (Angkatan 2026). Terpilih dari 81.000 mahasiswa tingkat nasional, serta diakui atas kepemimpinan dalam memelopori adopsi teknologi Google AI di lingkungan kampus Politeknik Negeri Media Kreatif.
-                    </p>
-                </div>
-                <div class="flex items-center gap-2 text-xs font-mono text-gray-400">
-                    <i class="fa-solid fa-users text-brand-cyan"></i> Relasi Developer & Kepemimpinan
-                </div>
-            </div>
-
-            <!-- Org Card 2 -->
-            <div class="glass-card glass-card-hover rounded-lg p-6 md:p-8 group flex flex-col justify-between">
-                <div>
-                    <!-- Slot Gambar Kontribusi Organisasi 2 (klik = pratinjau) -->
-                    <div onclick="openImage('img/1790224130934.jpg', 'HIMA Multimedia PoliMedia - Ketua Divisi Humas 2026')" class="cert-frame relative w-full rounded-md overflow-hidden mb-6 border border-white/10 group-hover:border-brand-500/50 transition-colors cursor-pointer">
-                        <img src="img/1790224130934.jpg" alt="HIMA Multimedia Polimedia" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2 text-white">
-                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-brand-cyan"></i>
-                            <span class="text-sm font-semibold">Klik untuk Pratinjau</span>
-                        </div>
-                        <span class="absolute bottom-3 left-3 text-xs font-mono px-3 py-1 rounded-full bg-navy-950/85 border border-white/20 text-white backdrop-blur-md">2026</span>
-                    </div>
-
-                    <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">HIMA Multimedia PoliMedia</h3>
-                    <p class="text-sm font-semibold text-brand-cyan mb-4">Ketua Divisi Hubungan Masyarakat (Humas)</p>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6 text-justify">
-                        Dianugerahi sertifikat resmi sebagai bentuk penghargaan atas dedikasi dan kepemimpinan luar biasa selaku Ketua Divisi Hubungan Masyarakat (Humas) Himpunan Mahasiswa Multimedia (HIMEDIAJKT) 2026. Diakui atas inisiatif strategis dalam mengelola komunikasi publik, memperluas relasi eksternal, dan menyukseskan program-program himpunan mahasiswa.
-                    </p>
-                </div>
-                <div class="flex items-center gap-2 text-xs font-mono text-gray-400">
-                    <i class="fa-solid fa-bullhorn text-brand-cyan"></i> Hubungan Masyarakat & Manajemen Acara
-                </div>
-            </div>
-
-            <!-- Org Card 3 -->
-            <div class="glass-card glass-card-hover rounded-lg p-6 md:p-8 group flex flex-col justify-between">
-                <div>
-                    <!-- Slot Gambar Kontribusi Organisasi 3 (klik = pratinjau) -->
-                    <div onclick="openImage('img/1757129300901.jpg', 'Amuba 12 - Ketua Divisi Logistik 2025')" class="cert-frame relative w-full rounded-md overflow-hidden mb-6 border border-white/10 group-hover:border-brand-500/50 transition-colors cursor-pointer">
-                        <img src="img/1757129300901.jpg" alt="Amuba 12" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2 text-white">
-                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-brand-cyan"></i>
-                            <span class="text-sm font-semibold">Klik untuk Pratinjau</span>
-                        </div>
-                        <span class="absolute bottom-3 left-3 text-xs font-mono px-3 py-1 rounded-full bg-navy-950/85 border border-white/20 text-white backdrop-blur-md">2025</span>
-                    </div>
-
-                    <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">Amuba 12</h3>
-                    <p class="text-sm font-semibold text-brand-cyan mb-4">Ketua Divisi Logistik</p>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6 text-justify">
-                        Menerima penghargaan atas kepemimpinan strategis dalam mengarahkan tim logistik serta mengelola alokasi sumber daya pada proyek sosial AMUBA 12. Diakui atas kemampuan manajemen operasional yang efektif untuk memastikan kelancaran fasilitas dan menyukseskan seluruh rangkaian kegiatan sosial kemahasiswaan tersebut.
-                    </p>
-                </div>
-                <div class="flex items-center gap-2 text-xs font-mono text-gray-400">
-                    <i class="fa-solid fa-people-group text-brand-cyan"></i> Logistik & Operasional
-                </div>
-            </div>
-
-            <!-- Org Card 4 -->
-            <div class="glass-card glass-card-hover rounded-lg p-6 md:p-8 group flex flex-col justify-between">
-                <div>
-                    <!-- Slot Gambar Kontribusi Organisasi 4 (klik = pratinjau) -->
-                    <div onclick="openImage('img/1757129705704.jpg', 'iMedia (Introduction of Multimedia) 2025 - Staf Divisi Pendataan')" class="cert-frame relative w-full rounded-md overflow-hidden mb-6 border border-white/10 group-hover:border-brand-500/50 transition-colors cursor-pointer">
-                        <img src="img/1757129705704.jpg" alt="iMedia 2025" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-2 text-white">
-                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-brand-cyan"></i>
-                            <span class="text-sm font-semibold">Klik untuk Pratinjau</span>
-                        </div>
-                        <span class="absolute bottom-3 left-3 text-xs font-mono px-3 py-1 rounded-full bg-navy-950/85 border border-white/20 text-white backdrop-blur-md">2025</span>
-                    </div>
-
-                    <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-brand-cyan transition-colors">iMedia ( Introduction of Multimedia) 2025</h3>
-                    <p class="text-sm font-semibold text-brand-cyan mb-4">Staf Divisi Pendataan</p>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6 text-justify">
-                        Menerima sertifikat resmi atas kontribusi krusial dalam sistem pengelolaan dan administrasi data mahasiswa pada penyelenggaraan iMedia 2025. Diakui atas ketelitian serta dedikasi tinggi dalam memastikan kelancaran pendataan peserta guna mendukung kesuksesan program di lingkungan kampus Politeknik Negeri Media Kreatif.
-                    </p>
-                </div>
-                <div class="flex items-center gap-2 text-xs font-mono text-gray-400">
-                    <i class="fa-solid fa-handshake text-brand-cyan"></i> Manajemen Data & Administrasi
-                </div>
-            </div>
-        </div>
-    </section>
-    </div>
-
-    <!-- ============================================================
-         BARU: Konten Kreator Section - Karya Konten GSA 2026
-         Menampilkan konten Instagram & TikTok yang dibuat selama
-         menjabat sebagai Google Student Ambassador 2026.
-         ============================================================ -->
-    <section id="content" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
-        <div class="mb-12 pb-4 border-b border-white/10">
-            <h2 class="text-3xl sm:text-4xl font-bold text-white">Karya Konten Google Student Ambassador 2026</h2>
-        </div>
-
-        <!-- Kartu Foto Profil + Deskripsi Singkat -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <!-- Kartu Foto Profil GSA -->
-            <div class="md:col-span-1 glass-card glass-card-hover rounded-lg p-6 flex flex-col items-center justify-center text-center">
-                <div class="flex flex-col items-center w-full">
-                    <!-- PETUNJUK: Foto ini adalah foto kamu sebagai Google Student Ambassador 2026 (rasio asli 4:5), sudah otomatis disiapkan di img/gsa-profile.jpg. Bingkai memakai rasio yang sama persis dengan foto aslinya agar tidak ada bagian yang terpotong. -->
-                    <div class="relative w-full max-w-[220px] sm:max-w-[260px] mx-auto rounded-md overflow-hidden border-2 border-brand-cyan/50 mb-5" style="aspect-ratio: 4 / 5;">
-                        <img src="img/gsa-profile.jpg" alt="Irviean Yoga Mahardika - Google Student Ambassador 2026" class="w-full h-full object-cover object-top">
-                    </div>
-                    <span class="text-base font-bold text-white">Irviean Yoga Mahardika</span>
-                    <span class="text-xs font-mono text-brand-cyan mt-1 flex items-center gap-1.5">
-                        <i class="fa-solid fa-star"></i> #TeamGoogle · GSA 2026
-                    </span>
-                </div>
-            </div>
-
-            <!-- Deskripsi Singkat (rata kiri-kanan) -->
-            <div class="md:col-span-2 glass-card glass-card-hover rounded-lg p-8 flex flex-col justify-center">
-                <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-3">
-                    <i class="fa-solid fa-clapperboard text-brand-cyan"></i> Konten Edukasi Google AI
-                </h3>
-                <p class="text-gray-400 leading-relaxed text-justify">
-                    Sebagai bagian dari tanggung jawab saya selaku Google Student Ambassador 2026, saya secara rutin memproduksi dan mempublikasikan konten edukatif seputar pemanfaatan produk-produk Google AI seperti Gemini dan Google Search AI Mode untuk membantu mahasiswa menghadapi berbagai tantangan sehari-hari, mulai dari mengerjakan skripsi, riset tugas kuliah, hingga meningkatkan keamanan digital di lingkungan kampus. Seluruh konten di bawah ini merupakan hasil karya orisinal saya yang telah dipublikasikan melalui akun Instagram dan TikTok pribadi, disusun dengan gaya visual dan copywriting yang komunikatif agar mudah dipahami dan relevan bagi kalangan mahasiswa.
-                </p>
-            </div>
-        </div>
-
-        <!-- Grid Konten Instagram & TikTok (BARU: layout masonry, rasio gambar asli dipertahankan agar tidak ada yang terpotong -->
-        <div class="columns-2 sm:columns-3 lg:columns-4 gap-5" id="content-grid">
-
-            <!-- Konten 1 -->
-            <div class="content-card glass-card glass-card-hover rounded-md overflow-hidden group mb-5 break-inside-avoid">
-                <div onclick="openImage('img/konten-01.jpg', 'Deep Research for the Thesis Grind - Ubah Stress Menjadi Sukses dengan Gemini AI')" class="relative w-full overflow-hidden cursor-pointer" style="aspect-ratio: 1080 / 608;">
-                    <img src="img/konten-01.jpg" alt="Deep Research for the Thesis Grind" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                    </div>
-                    <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white text-xs"><i class="fa-brands fa-instagram"></i></span>
-                </div>
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-white leading-snug">Deep Research for the Thesis Grind</p>
-                    <p class="text-[11px] font-mono text-brand-cyan mt-1">Instagram</p>
-                </div>
-            </div>
-
-            <!-- Konten 2 -->
-            <div class="content-card glass-card glass-card-hover rounded-md overflow-hidden group mb-5 break-inside-avoid">
-                <div onclick="openImage('img/konten-02.jpg', 'Pusing Nyari Kado Buat Bestie? Edisi Budget Mahasiswa & Unik')" class="relative w-full overflow-hidden cursor-pointer" style="aspect-ratio: 1080 / 608;">
-                    <img src="img/konten-02.jpg" alt="Pusing Nyari Kado Buat Bestie" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                    </div>
-                    <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white text-xs"><i class="fa-brands fa-instagram"></i></span>
-                </div>
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-white leading-snug">Pusing Nyari Kado Buat Bestie?</p>
-                    <p class="text-[11px] font-mono text-brand-cyan mt-1">Instagram</p>
-                </div>
-            </div>
-
-            <!-- Konten 3 -->
-            <div class="content-card glass-card glass-card-hover rounded-md overflow-hidden group mb-5 break-inside-avoid">
-                <div onclick="openImage('img/konten-03.jpg', 'Capek Ngetik Keyword Satu-Satu di Google?')" class="relative w-full overflow-hidden cursor-pointer" style="aspect-ratio: 1080 / 1376;">
-                    <img src="img/konten-03.jpg" alt="Capek Ngetik Keyword Satu-Satu di Google" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                    </div>
-                    <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white text-xs"><i class="fa-brands fa-instagram"></i></span>
-                </div>
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-white leading-snug">Capek Ngetik Keyword Satu-Satu?</p>
-                    <p class="text-[11px] font-mono text-brand-cyan mt-1">Instagram</p>
-                </div>
-            </div>
-
-            <!-- Konten 4 -->
-            <div class="content-card glass-card glass-card-hover rounded-md overflow-hidden group mb-5 break-inside-avoid">
-                <div onclick="openImage('img/konten-04.jpg', 'Capek Riset dan Nyari Tempat Nongkrong Berjam-jam?')" class="relative w-full overflow-hidden cursor-pointer" style="aspect-ratio: 1080 / 1497;">
-                    <img src="img/konten-04.jpg" alt="Capek Riset dan Nyari Tempat Nongkrong" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                    </div>
-                    <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white text-xs"><i class="fa-brands fa-instagram"></i></span>
-                </div>
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-white leading-snug">Capek Riset Tempat Nongkrong?</p>
-                    <p class="text-[11px] font-mono text-brand-cyan mt-1">Instagram</p>
-                </div>
-            </div>
-
-            <!-- Konten 5 -->
-            <div class="content-card glass-card glass-card-hover rounded-md overflow-hidden group mb-5 break-inside-avoid">
-                <div onclick="openImage('img/konten-05.jpg', 'Materi Kuliah atau Labirin?')" class="relative w-full overflow-hidden cursor-pointer" style="aspect-ratio: 1080 / 1342;">
-                    <img src="img/konten-05.jpg" alt="Materi Kuliah atau Labirin" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                    </div>
-                    <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white text-xs"><i class="fa-brands fa-instagram"></i></span>
-                </div>
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-white leading-snug">Materi Kuliah atau Labirin?</p>
-                    <p class="text-[11px] font-mono text-brand-cyan mt-1">Instagram</p>
-                </div>
-            </div>
-
-            <!-- Konten 6 -->
-            <div class="content-card glass-card glass-card-hover rounded-md overflow-hidden group mb-5 break-inside-avoid">
-                <div onclick="openImage('img/konten-06.jpg', 'GSA 2026 Inauguration Core Memory Recap')" class="relative w-full overflow-hidden cursor-pointer" style="aspect-ratio: 1080 / 608;">
-                    <img src="img/konten-06.jpg" alt="GSA 2026 Inauguration Core Memory Recap" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                    </div>
-                    <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white text-xs"><i class="fa-brands fa-instagram"></i></span>
-                </div>
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-white leading-snug">GSA 2026 Inauguration Recap</p>
-                    <p class="text-[11px] font-mono text-brand-cyan mt-1">Instagram</p>
-                </div>
-            </div>
-
-            <!-- Konten 7 -->
-            <div class="content-card glass-card glass-card-hover rounded-md overflow-hidden group mb-5 break-inside-avoid">
-                <div onclick="openImage('img/konten-07.jpg', 'Latihan Ujian Animasi Karakter Unity bareng Gemini')" class="relative w-full overflow-hidden cursor-pointer" style="aspect-ratio: 1080 / 608;">
-                    <img src="img/konten-07.jpg" alt="Latihan Ujian Animasi Karakter Unity" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                    </div>
-                    <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white text-xs"><i class="fa-brands fa-tiktok"></i></span>
-                </div>
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-white leading-snug">Latihan Ujian Animasi Unity</p>
-                    <p class="text-[11px] font-mono text-brand-cyan mt-1">TikTok</p>
-                </div>
-            </div>
-
-            <!-- Konten 8 -->
-            <div class="content-card glass-card glass-card-hover rounded-md overflow-hidden group mb-5 break-inside-avoid">
-                <div onclick="openImage('img/konten-08.jpg', 'Kenalin, Gemini 3.5 Flash!')" class="relative w-full overflow-hidden cursor-pointer" style="aspect-ratio: 1080 / 608;">
-                    <img src="img/konten-08.jpg" alt="Kenalin Gemini 3.5 Flash" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                    </div>
-                    <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white text-xs"><i class="fa-brands fa-instagram"></i></span>
-                </div>
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-white leading-snug">Kenalin, Gemini 3.5 Flash!</p>
-                    <p class="text-[11px] font-mono text-brand-cyan mt-1">Instagram</p>
-                </div>
-            </div>
-
-            <!-- Konten 9 -->
-            <div class="content-card glass-card glass-card-hover rounded-md overflow-hidden group mb-5 break-inside-avoid">
-                <div onclick="openImage('img/konten-09.jpg', 'Cara Jadi WhatsApp Group Hero')" class="relative w-full overflow-hidden cursor-pointer" style="aspect-ratio: 1080 / 608;">
-                    <img src="img/konten-09.jpg" alt="Cara Jadi WhatsApp Group Hero" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                    </div>
-                    <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white text-xs"><i class="fa-brands fa-tiktok"></i></span>
-                </div>
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-white leading-snug">Cara Jadi WhatsApp Group Hero</p>
-                    <p class="text-[11px] font-mono text-brand-cyan mt-1">TikTok</p>
-                </div>
-            </div>
-
-            <!-- Konten 10 -->
-            <div class="content-card glass-card glass-card-hover rounded-md overflow-hidden group mb-5 break-inside-avoid">
-                <div onclick="openImage('img/konten-10.jpg', 'Gimana Google I/O 2026 Bakal Ngerubah Cara Kita Kuliah?')" class="relative w-full overflow-hidden cursor-pointer" style="aspect-ratio: 844 / 474;">
-                    <img src="img/konten-10.jpg" alt="Google I/O 2026" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                    </div>
-                    <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white text-xs"><i class="fa-brands fa-instagram"></i></span>
-                </div>
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-white leading-snug">Google I/O 2026 & Cara Kuliah</p>
-                    <p class="text-[11px] font-mono text-brand-cyan mt-1">Instagram</p>
-                </div>
-            </div>
-
-            <!-- Konten 11 -->
-            <div class="content-card glass-card glass-card-hover rounded-md overflow-hidden group mb-5 break-inside-avoid">
-                <div onclick="openImage('img/konten-11.jpg', 'Udah Apply Magang Ke Sana-sini Tapi Kok Gak Pernah Tembus?')" class="relative w-full overflow-hidden cursor-pointer" style="aspect-ratio: 1080 / 608;">
-                    <img src="img/konten-11.jpg" alt="Udah Apply Magang Tapi Gak Tembus" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                    </div>
-                    <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center text-white text-xs"><i class="fa-brands fa-instagram"></i></span>
-                </div>
-                <div class="p-4">
-                    <p class="text-xs font-semibold text-white leading-snug">Udah Apply Magang Tapi Gak Tembus?</p>
-                    <p class="text-[11px] font-mono text-brand-cyan mt-1">Instagram</p>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Tautan menuju akun sosial media -->
-        <div class="flex flex-wrap items-center justify-center gap-4 mt-10">
-            <a href="https://www.instagram.com/irvieann_?stkn=MXdqc25kcHV0MW1qZw==" target="_blank" class="px-6 py-3 rounded-md glass-card text-white text-sm font-semibold flex items-center gap-2 hover:border-brand-cyan transition-all">
-                <i class="fa-brands fa-instagram"></i> <span>Lihat Selengkapnya di Instagram</span>
-            </a>
-            <!-- PETUNJUK: ganti href di bawah dengan link profil TikTok kamu -->
-            <a href="#" target="_blank" class="px-6 py-3 rounded-md glass-card text-white text-sm font-semibold flex items-center gap-2 hover:border-white/40 transition-all">
-                <i class="fa-brands fa-tiktok"></i> <span>Lihat Selengkapnya di TikTok</span>
-            </a>
-        </div>
-    </section>
-
-    <div class="section-light">
-    <!-- Licenses & Certifications Section -->
-    <section id="certifications" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
-        <div class="mb-12 pb-4 border-b border-white/10">
-            <h2 class="text-3xl sm:text-4xl font-bold text-white">Sertifikasi Profesional</h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Cert Card 1 -->
-            <div class="glass-card glass-card-hover rounded-lg p-5 group flex flex-col justify-between">
-                <div>
-                    <div onclick="openImage('img/1790080801050.jpg', 'Google Student Ambassador Class of 2026 - Certificate of Participation')" class="cert-frame relative w-full rounded-md overflow-hidden mb-4 border border-white/10 group-hover:border-brand-500/50 transition-colors cursor-pointer">
-                        <img src="img/1790080801050.jpg" alt="Sertifikat Google Student Ambassador" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-1 text-white">
-                            <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                            <span class="text-xs font-semibold">Pratinjau</span>
-                        </div>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-1 group-hover:text-brand-cyan transition-colors">Google Student Ambassador Class of 2026 - Certificate of Participation</h3>
-                    <p class="text-xs font-mono text-gray-400 mb-3">Penerbit: Google</p>
-                </div>
-                <div class="flex items-center justify-between text-xs font-mono text-brand-cyan">
-                    <span>Tidak ada masa kedaluwarsa</span>
-                    <i class="fa-solid fa-award text-lg"></i>
-                </div>
-            </div>
-
-            <!-- Cert Card 2 -->
-            <div class="glass-card glass-card-hover rounded-lg p-5 group flex flex-col justify-between">
-                <div>
-                    <div onclick="openImage('img/1777947291642.jpg', 'Google for Education: Next-Level Google Tools Hacks & Must Have Google Certification')" class="cert-frame relative w-full rounded-md overflow-hidden mb-4 border border-white/10 group-hover:border-brand-500/50 transition-colors cursor-pointer">
-                        <img src="img/1777947291642.jpg" alt="Sertifikat Google for Education" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-1 text-white">
-                            <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                            <span class="text-xs font-semibold">Pratinjau</span>
-                        </div>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-1 group-hover:text-brand-cyan transition-colors">Google for Education: Next-Level Google Tools Hacks & Must Have Google Certification</h3>
-                    <p class="text-xs font-mono text-gray-400 mb-3">Penerbit: Google For Education</p>
-                </div>
-                <div class="flex items-center justify-between text-xs font-mono text-brand-cyan">
-                    <span>Tidak ada masa kedaluwarsa</span>
-                    <i class="fa-solid fa-award text-lg"></i>
-                </div>
-            </div>
-
-            <!-- Cert Card 3 -->
-            <div class="glass-card glass-card-hover rounded-lg p-5 group flex flex-col justify-between">
-                <div>
-                    <div onclick="openImage('img/1777947414019.jpg', 'Career Acceleration and Productivity with Gemini - Dicoding Indonesia')" class="cert-frame relative w-full rounded-md overflow-hidden mb-4 border border-white/10 group-hover:border-brand-500/50 transition-colors cursor-pointer">
-                        <img src="img/1777947414019.jpg" alt="Sertifikat Career Acceleration with Gemini" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-1 text-white">
-                            <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                            <span class="text-xs font-semibold">Pratinjau</span>
-                        </div>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-1 group-hover:text-brand-cyan transition-colors">Career Acceleration and Productivity with Gemini</h3>
-                    <p class="text-xs font-mono text-gray-400 mb-3">Penerbit: Dicoding Indonesia</p>
-                </div>
-                <div class="flex items-center justify-between text-xs font-mono text-brand-cyan">
-                    <span>Berlaku s/d April 2029</span>
-                    <i class="fa-solid fa-award text-lg"></i>
-                </div>
-            </div>
-
-            <!-- Cert Card 4 -->
-            <div class="glass-card glass-card-hover rounded-lg p-5 group flex flex-col justify-between">
-                <div>
-                    <div onclick="openImage('img/1777947533230.jpg', 'Gemini Certified Student - Google For Education')" class="cert-frame relative w-full rounded-md overflow-hidden mb-4 border border-white/10 group-hover:border-brand-500/50 transition-colors cursor-pointer">
-                        <img src="img/1777947533230.jpg" alt="Sertifikat Gemini Certified Student" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-1 text-white">
-                            <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                            <span class="text-xs font-semibold">Pratinjau</span>
-                        </div>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-1 group-hover:text-brand-cyan transition-colors">Gemini Certified Student</h3>
-                    <p class="text-xs font-mono text-gray-400 mb-3">Penerbit: Google For Education</p>
-                </div>
-                <div class="flex items-center justify-between text-xs font-mono text-brand-cyan">
-                    <span>Berlaku s/d April 2029</span>
-                    <i class="fa-solid fa-award text-lg"></i>
-                </div>
-            </div>
-
-            <!-- Cert Card 5 -->
-            <div class="glass-card glass-card-hover rounded-lg p-5 group flex flex-col justify-between">
-                <div>
-                    <div onclick="openImage('img/IMG_0269.JPG.jpeg', 'Play IT Hackathon UI/UX Design - Politeknik Negeri Malang')" class="cert-frame relative w-full rounded-md overflow-hidden mb-4 border border-white/10 group-hover:border-brand-500/50 transition-colors cursor-pointer">
-                        <img src="img/IMG_0269.JPG.jpeg" alt="Sertifikat Play IT Hackathon" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-1 text-white">
-                            <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                            <span class="text-xs font-semibold">Pratinjau</span>
-                        </div>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-1 group-hover:text-brand-cyan transition-colors">Play IT Hackathon UI/UX Design</h3>
-                    <p class="text-xs font-mono text-gray-400 mb-3">Penerbit: Politeknik Negeri Malang</p>
-                </div>
-                <div class="flex items-center justify-between text-xs font-mono text-brand-cyan">
-                    <span>Tidak ada masa kedaluwarsa</span>
-                    <i class="fa-solid fa-award text-lg"></i>
-                </div>
-            </div>
-
-            <!-- Cert Card 6 -->
-            <div class="glass-card glass-card-hover rounded-lg p-5 group flex flex-col justify-between">
-                <div>
-                    <div onclick="openImage('img/python-essentials-1.jpg', 'Python Essentials 1 - Statement of Achievement - Cisco Networking Academy')" class="cert-frame relative w-full rounded-md overflow-hidden mb-4 border border-white/10 group-hover:border-brand-500/50 transition-colors cursor-pointer">
-                        <img src="img/python-essentials-1.jpg" alt="Sertifikat Python Essentials 1" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-1 text-white">
-                            <i class="fa-solid fa-magnifying-glass-plus text-2xl text-brand-cyan"></i>
-                            <span class="text-xs font-semibold">Pratinjau</span>
-                        </div>
-                    </div>
-                    <h3 class="text-base font-bold text-white mb-1 group-hover:text-brand-cyan transition-colors">Python Essentials 1 - Statement of Achievement</h3>
-                    <p class="text-xs font-mono text-gray-400 mb-3">Penerbit: Cisco Networking Academy (OpenEDG Python Institute) · Oktober 2025</p>
-                </div>
-                <div class="flex items-center justify-between text-xs font-mono text-brand-cyan">
-                    <span>Tidak ada masa kedaluwarsa</span>
-                    <i class="fa-solid fa-award text-lg"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-    </div>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 px-6 max-w-5xl mx-auto relative z-10">
-        <div class="glass-card rounded-lg p-8 sm:p-12 relative overflow-hidden">
-
-            <div class="max-w-2xl mx-auto text-center mb-10">
-                <h3 class="text-3xl font-bold text-white mb-4">Mari Berkolaborasi & Membangun Proyek Bersama</h3>
-                <p class="text-gray-400 text-sm">Punya penawaran magang, proyek menarik, atau ingin berdiskusi? Kirimkan pesan dan saya akan merespons secepatnya.</p>
-            </div>
-
-            <!-- Contact Form -->
-            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="max-w-xl mx-auto space-y-6">
-                <!-- Anti-spam (honeypot): disembunyikan, hanya diisi oleh bot -->
-                <input type="checkbox" id="contact-botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div>
-                        <label class="block text-xs font-mono text-gray-400 mb-2">NAMA ANDA</label>
-                        <input id="contact-name" type="text" required placeholder="Ahmad Subagja" class="w-full px-4 py-3 rounded-md glass-card text-white placeholder-gray-500 focus:outline-none focus:border-brand-cyan transition-colors text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-mono text-gray-400 mb-2">ALAMAT EMAIL</label>
-                        <input id="contact-email" type="email" required placeholder="ahmad@example.com" class="w-full px-4 py-3 rounded-md glass-card text-white placeholder-gray-500 focus:outline-none focus:border-brand-cyan transition-colors text-sm">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-mono text-gray-400 mb-2">PESAN ANDA</label>
-                    <textarea id="contact-message" rows="4" required placeholder="Tuliskan pesan atau penawaran Anda..." class="w-full px-4 py-3 rounded-md glass-card text-white placeholder-gray-500 focus:outline-none focus:border-brand-cyan transition-colors text-sm resize-none"></textarea>
-                </div>
-                
-                <button type="submit" class="w-full py-4 rounded-md bg-brand-600 hover:bg-brand-700 text-white font-semibold flex items-center justify-center gap-2 hover:opacity-95 transition-all">
-                    <span>Kirim Pesan</span>
-                    <i class="fa-solid fa-paper-plane text-sm"></i>
-                </button>
-            </form>
-            
-            <!-- Message Success Notification Box -->
-            <div id="form-success" class="hidden max-w-xl mx-auto mt-6 p-4 rounded-md bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 text-center text-sm font-medium">
-                <i class="fa-solid fa-circle-check mr-2"></i> Terima kasih! Pesan Anda berhasil terkirim.
-            </div>
-            <!-- Message Error Notification Box -->
-            <div id="form-error" class="hidden max-w-xl mx-auto mt-6 p-4 rounded-md bg-red-500/20 border border-red-500/50 text-red-300 text-center text-sm font-medium">
-                <i class="fa-solid fa-circle-exclamation mr-2"></i> <span id="form-error-text">Pesan gagal terkirim. Silakan coba lagi.</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-8 px-6 border-t border-gray-800 text-center text-xs font-mono text-gray-500 relative z-10">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p>&copy; 2026 Irviean Yoga Mahardika. Dibuat dengan Tailwind CSS & GSAP.</p>
-            <a href="#" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-brand-600 hover:bg-brand-700 text-white font-sans text-sm font-medium hover:opacity-90 transition-all">
-                <span>Kembali ke Atas</span>
-                <i class="fa-solid fa-arrow-up text-xs"></i>
-            </a>
-        </div>
-    </footer>
-
-    <!-- Pratinjau Gambar Sertifikat (Lightbox) - klik area gelap / tombol X / tekan Esc untuk menutup -->
-    <div id="image-modal" onclick="closeImage()" class="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4 sm:p-8">
-        <div class="relative w-full max-w-6xl flex flex-col items-center">
-            <button onclick="closeImage()" class="absolute -top-2 right-0 sm:-top-4 sm:-right-4 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors z-10">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <img id="image-modal-img" src="" alt="Pratinjau Sertifikat" onclick="event.stopPropagation()" class="max-h-[80vh] w-auto max-w-full object-contain rounded-md border border-white/10 bg-white/5">
-            <p id="image-modal-title" class="mt-4 text-sm font-mono text-gray-300 text-center max-w-3xl"></p>
-        </div>
-    </div>
-
-    <script>
-        /* =========================================================
-           6. PROJECT FILTERING LOGIC
-           ========================================================= */
-        function initProjectFilter() {
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const projectCards = document.querySelectorAll('.project-card');
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => {
-                        b.classList.remove('active', 'border-brand-500', 'text-white');
-                        b.classList.add('text-gray-400');
-                    });
-                    btn.classList.add('active', 'border-brand-500', 'text-white');
-                    btn.classList.remove('text-gray-400');
-
-                    const filter = btn.getAttribute('data-filter');
-
-                    projectCards.forEach(card => {
-                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                            card.style.display = 'block';
-                            gsap.fromTo(card, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4 });
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                });
-            });
-        }
-
-        /* =========================================================
-           7. PROYEK CAROUSEL - geser mockup ke samping (BARU)
-           ========================================================= */
-        function initProjectCarousels() {
-            document.querySelectorAll('.proyek-carousel').forEach(carousel => {
-                const track = carousel.querySelector('.carousel-track');
-                const slides = track ? Array.from(track.children) : [];
-                const dotsWrap = carousel.querySelector('.carousel-dots');
-                const prevBtn = carousel.querySelector('.carousel-prev');
-                const nextBtn = carousel.querySelector('.carousel-next');
-                if (!track || slides.length === 0) return;
-
-                // Kalau cuma 1 gambar, sembunyikan panah & titik navigasi
-                if (slides.length <= 1) {
-                    if (prevBtn) prevBtn.classList.add('hidden');
-                    if (nextBtn) nextBtn.classList.add('hidden');
-                    if (dotsWrap) dotsWrap.classList.add('hidden');
-                    return;
-                }
-
-                if (dotsWrap) {
-                    dotsWrap.innerHTML = '';
-                    slides.forEach((_, i) => {
-                        const dot = document.createElement('button');
-                        dot.type = 'button';
-                        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-                        dot.addEventListener('click', (e) => {
-                            e.stopPropagation();
-                            slides[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                        });
-                        dotsWrap.appendChild(dot);
-                    });
-                }
-                const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
-
-                function updateActiveDot() {
-                    const trackLeft = track.getBoundingClientRect().left;
-                    let closestIdx = 0, closestDist = Infinity;
-                    slides.forEach((slide, i) => {
-                        const dist = Math.abs(slide.getBoundingClientRect().left - trackLeft);
-                        if (dist < closestDist) { closestDist = dist; closestIdx = i; }
-                    });
-                    dots.forEach((d, i) => d.classList.toggle('active', i === closestIdx));
-                }
-
-                let scrollTimer;
-                track.addEventListener('scroll', () => {
-                    clearTimeout(scrollTimer);
-                    scrollTimer = setTimeout(updateActiveDot, 100);
-                });
-
-                if (prevBtn) prevBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
-                });
-                if (nextBtn) nextBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
-                });
-            });
-        }
-
-        /* =========================================================
-           8. PRATINJAU GAMBAR SERTIFIKAT (LIGHTBOX) & FORM
-           ========================================================= */
-        function openImage(src, title) {
-            document.getElementById('image-modal-img').src = src;
-            document.getElementById('image-modal-title').textContent = title || '';
-            document.getElementById('image-modal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeImage() {
-            document.getElementById('image-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeImage();
-        });
-
-        // ===== FORM KONTAK (Web3Forms) =====
-        // Ganti teks di bawah dengan Access Key dari https://web3forms.com (dikirim ke email kamu)
-        const WEB3FORMS_ACCESS_KEY = 'MASUKKAN_ACCESS_KEY_DI_SINI';
-
-        async function handleFormSubmit(e) {
-            e.preventDefault();
-
-            // Bot terdeteksi (honeypot terisi): abaikan diam-diam
-            if (document.getElementById('contact-botcheck').checked) return;
-
-            const form = document.getElementById('contact-form');
-            const btn = form.querySelector('button[type="submit"]');
-            const btnText = btn.querySelector('span');
-            const successBox = document.getElementById('form-success');
-            const errorBox = document.getElementById('form-error');
-            const errorText = document.getElementById('form-error-text');
-
-            const name = document.getElementById('contact-name').value.trim();
-            const email = document.getElementById('contact-email').value.trim();
-            const message = document.getElementById('contact-message').value.trim();
-
-            successBox.classList.add('hidden');
-            errorBox.classList.add('hidden');
-
-            if (WEB3FORMS_ACCESS_KEY.startsWith('MASUKKAN')) {
-                errorText.textContent = 'Access Key belum diisi di kode (lihat konstanta WEB3FORMS_ACCESS_KEY).';
-                errorBox.classList.remove('hidden');
-                return;
-            }
-
-            const originalText = btnText.textContent;
-            btn.disabled = true;
-            btn.classList.add('opacity-70', 'cursor-not-allowed');
-            btnText.textContent = 'Mengirim...';
-
-            try {
-                const response = await fetch('https://api.web3forms.com/submit', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({
-                        access_key: WEB3FORMS_ACCESS_KEY,
-                        subject: 'Pesan dari Portofolio - ' + name,
-                        from_name: 'Portofolio Irviean',
-                        name: name,
-                        email: email,
-                        message: message
-                    })
-                });
-                const result = await response.json();
-
-                if (response.ok && result.success) {
-                    successBox.classList.remove('hidden');
-                    form.reset();
-                    setTimeout(() => { successBox.classList.add('hidden'); }, 8000);
-                } else {
-                    errorText.textContent = result.message || 'Pesan gagal terkirim. Silakan coba lagi.';
-                    errorBox.classList.remove('hidden');
-                }
-            } catch (err) {
-                errorText.textContent = 'Tidak bisa terhubung ke server. Periksa koneksi internet lalu coba lagi.';
-                errorBox.classList.remove('hidden');
-            } finally {
-                btn.disabled = false;
-                btn.classList.remove('opacity-70', 'cursor-not-allowed');
-                btnText.textContent = originalText;
-            }
-        }
-
-        /* Mobile Menu Toggle */
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (mobileBtn && mobileMenu) {
-            mobileBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-            });
-        }
-
-        /* INITIALIZATION ON WINDOW LOAD */
-        window.onload = function () {
-            initProjectFilter();
-            initProjectCarousels();
-        };
-    </script>
+<body>
+<header><div class="wrap nav">
+<a href="#" class="logo"><i>&lt;/&gt;</i><span>Irviean.dev</span></a>
+<nav class="menu" id="menu">
+<a href="#about">Tentang</a><a href="#projects">Proyek</a><a href="#organization">Organisasi</a><a href="#content">Konten</a><a href="#certifications">Sertifikasi</a><a href="#contact">Kontak</a>
+</nav>
+<a href="#contact" class="btn">Hubungi saya</a>
+<button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</div>
+<div id="mm"><a href="#about">Tentang</a><a href="#projects">Proyek</a><a href="#organization">Organisasi</a><a href="#content">Konten</a><a href="#certifications">Sertifikasi</a><a href="#contact">Kontak</a></div>
+</header>
+
+<section class="hero" id="top">
+<canvas id="net"></canvas>
+<div class="wrap">
+<div>
+<span class="badge"><b></b>Mencari kesempatan magang dan terbuka untuk kolaborasi</span>
+<small>Halo, saya</small>
+<h1>Irviean Yoga Mahardika</h1>
+<p class="role" id="role">Full Stack Developer</p>
+<p class="lead">Mahasiswa D4 Teknologi Rekayasa Multimedia di Politeknik Negeri Media Kreatif. Saya mengembangkan web, aplikasi mobile, dan media digital.</p>
+<div class="cta"><a href="#projects" class="btn">Lihat karya saya</a><a href="#contact" class="btn o">Hubungi saya</a></div>
+<div class="soc">
+<a href="https://github.com/Irviean" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+<a href="https://www.linkedin.com/in/irviean-yoga-mahardika-3698bb34b" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+<a href="https://www.instagram.com/irvieann_?stkn=MXdqc25kcHV0MW1qZw==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a href="mailto:yogam3091@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+</div>
+<div class="stats"><div><b data-n="7">0</b><span>Proyek</span></div><div><b data-n="6">0</b><span>Sertifikat</span></div><div><b data-n="4">0</b><span>Organisasi</span></div></div>
+</div>
+<div class="stage">
+<div class="idcard" id="idc">
+<img src="img/Gemini_Generated_Image_poeprqpoeprqpoep.jfif" alt="Foto Irviean Yoga Mahardika">
+<h3>Irviean Yoga Mahardika</h3><p>Full Stack Developer</p><p>Politeknik Negeri Media Kreatif</p>
+<span class="tag">Google Student Ambassador 2026</span>
+</div>
+<span class="hint"><i class="fa-solid fa-hand"></i> Tarik kartunya</span>
+</div>
+</div>
+</section>
+
+<section id="about"><div class="wrap">
+<div class="sec-h rv"><h2>Tentang saya</h2></div>
+<div class="about">
+<div class="card tilt rv"><h3 style="font-size:1.3rem;margin-bottom:1rem">Pengembang full-stack yang kreatif dan antusias di web 3D</h3>
+<p>Mahasiswa aktif semester 5 D4 Teknologi Rekayasa Multimedia di Politeknik Negeri Media Kreatif. Saya berfokus pada Teknologi Informasi, Jaringan Komputer, dan Media Digital Interaktif, dengan fondasi teknis dan kreativitas berbasis industri. Pengalaman sebagai Google Student Ambassador 2026 melatih saya mengelola alur kerja proyek, beradaptasi dengan teknologi baru, dan berkomunikasi dalam tim. Saya didukung sertifikasi Dicoding, pemahaman jaringan dari Cisco Networking Academy, dan penguasaan Git/GitHub, dan siap berkontribusi lewat program magang di perusahaan Anda.</p>
+<div class="meta"><span><i class="fa-solid fa-location-dot"></i> Bogor, Indonesia</span><span>Terbuka untuk magang dan kolaborasi</span></div></div>
+<div class="card tilt rv" style="padding:1rem"><img src="img/Gemini_Generated_Image_poeprqpoeprqpoep.jfif" alt="Foto profil" style="border-radius:.7rem;aspect-ratio:4/5;object-fit:cover;object-position:top;width:100%"></div>
+</div>
+<div class="skills" id="skills">
+<div class="card rv" style="padding:1.6rem"><h3>Keahlian</h3><div class="chips" id="sk"></div></div>
+<div class="card rv" style="padding:1.6rem"><h3>Tools</h3><div class="chips" id="tl"></div></div>
+</div>
+</div></section>
+
+<section id="projects" class="alt"><div class="wrap">
+<div class="sec-h rv"><h2>Proyek pilihan</h2><p>Geser mockup untuk melihat tiap halaman, klik gambar untuk memperbesar.</p></div>
+<div class="filters rv" id="flt"></div>
+<div class="grid3" id="pg"></div>
+</div></section>
+
+<section id="organization"><div class="wrap">
+<div class="sec-h rv"><h2>Organisasi dan kepemimpinan</h2></div>
+<div class="grid2" id="og"></div>
+</div></section>
+
+<section id="content" class="alt"><div class="wrap">
+<div class="sec-h rv"><h2>Karya konten Google Student Ambassador 2026</h2></div>
+<div class="card gsa rv"><img src="img/gsa-profile.jpg" alt="Irviean sebagai Google Student Ambassador 2026"><div><h3>Konten edukasi Google AI</h3><p>Sebagai Google Student Ambassador 2026, saya rutin membuat konten edukasi tentang Gemini dan Google Search AI Mode untuk membantu mahasiswa mengerjakan skripsi, riset tugas, dan menjaga keamanan digital. Semua konten di bawah adalah karya orisinal yang dipublikasikan di Instagram dan TikTok pribadi saya.</p></div></div>
+<div class="mas" id="kg"></div>
+<div class="more"><a class="btn o" href="https://www.instagram.com/irvieann_?stkn=MXdqc25kcHV0MW1qZw==" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Lihat di Instagram</a><a class="btn o" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> Lihat di TikTok</a></div>
+</div></section>
+
+<section id="certifications"><div class="wrap">
+<div class="sec-h rv"><h2>Sertifikasi profesional</h2></div>
+<div class="grid3" id="cg"></div>
+</div></section>
+
+<section id="contact" class="alt"><div class="wrap">
+<div class="card contact rv">
+<h2>Mari berkolaborasi</h2>
+<p>Punya tawaran magang, proyek menarik, atau ingin berdiskusi? Kirim pesan dan saya akan membalas secepatnya.</p>
+<form id="cf">
+<input type="checkbox" id="bot" style="display:none" tabindex="-1" autocomplete="off">
+<div class="two"><div><label for="nm">Nama</label><input id="nm" required placeholder="Ahmad Subagja"></div><div><label for="em">Email</label><input id="em" type="email" required placeholder="ahmad@example.com"></div></div>
+<div><label for="ms">Pesan</label><textarea id="ms" rows="4" required placeholder="Tulis pesan atau tawaran Anda"></textarea></div>
+<button class="btn" type="submit" style="justify-content:center"><span>Kirim pesan</span><i class="fa-solid fa-paper-plane"></i></button>
+</form>
+<div class="msg ok" id="ok">Terima kasih, pesan Anda sudah terkirim.</div>
+<div class="msg er" id="er"></div>
+</div></div></section>
+
+<footer><div class="wrap"><p>&copy; 2026 Irviean Yoga Mahardika</p><a href="#top" class="btn o" style="padding:.5rem 1rem">Kembali ke atas <i class="fa-solid fa-arrow-up"></i></a></div></footer>
+
+<div id="lb"><button aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button><figure><img id="lbi" alt=""><figcaption id="lbt"></figcaption></figure></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const P=f=>'img/'+encodeURI(f);
+/* ===== DATA ===== */
+const skills=[['mobile-screen-button','Application Development'],['robot','AI-Assisted Development'],['globe','Web Development'],['film','Editing Video'],['video','Videographer']];
+const tools=[['code','Visual Studio Code'],['server','XAMPP'],['figma','Figma','brands'],['pen-ruler','Canva'],['scissors','CapCut']];
+const projects=[
+{t:'Aplikasi Edukasi Budaya Pawitra',c:'aplikasi',tag:'Aplikasi',k:'phone',tech:['Flutter','Mobile'],
+ d:'Aplikasi mobile dan web interaktif untuk mengenalkan budaya Jawa kepada generasi muda. Dibangun dengan Flutter dan Dart, berisi materi Aksara Jawa, Wayang, dan Gamelan, kuis real-time, kalkulator weton, serta kutipan dari Quotable API.',
+ l:'https://irviean.github.io/Pawitra-Budaya/',ll:'Buka di GitHub',li:'brands fa-github',
+ im:['awal','regis','lgin','materi','detail','kuis','kalku','ttl','profil-saya','edit'].map(x=>x+'.jpg')},
+{t:'StayEase',c:'website',tag:'Website',k:'lap',tech:['Laravel','UI/UX'],
+ d:'Aplikasi web pemesanan akomodasi dan manajemen penginapan berbasis Laravel. Pengguna dapat menjelajahi kamar, memfilter fasilitas, melihat harga real-time, dan menyelesaikan pemesanan dengan transaksi yang aman.',
+ l:'https://drive.google.com/drive/folders/1GrzaBLcCH3EzQN6Sf6ua26W3wv7kPlgx?hl=ID',ll:'Lihat di Google Drive',li:'brands fa-google-drive',
+ im:['01-Beranda11','02-Beranda-Hero12','03-Login13','04. register14','05-Pesanan-Saya15','konfirmasi pembayaran 16','07-Profile-Akun17','08-Profile-Info18','09-Tentang-Kami-a19','10-Tentang-Kami-b20','11-Tentang-Kami-c21','12-Tentang-Kami-d22','13-Hubungi-Kami-a23','14-Hubungi-Kami-b24','15-Form-Refund-a25','16-Form-Refund-b26','17-Form-Refund-c27','18-Syarat-Refund-a28','19-Syarat-Refund-b29','refund 30','21-Syarat-Refund-d31','22-Footer32'].map(x=>x+'.jpg')},
+{t:'Tee.Works Brand Showcase 3D',c:'website',tag:'Website',k:'lap',tech:['HTML','CSS'],
+ d:'Platform web dan katalog digital untuk menampilkan koleksi pakaian dengan desain UI/UX minimalis, tata letak dinamis, galeri interaktif, dan alur eksplorasi yang mulus.',
+ l:'https://irviean.github.io/tee.worksweb/',ll:'Buka di GitHub',li:'brands fa-github',
+ im:['01-Beranda','02-Collection','03-About','04-Contact'].map(x=>x+'.jpg')},
+{t:'MahasiswaCollab',c:'aplikasi',tag:'Mobile App',k:'phone',tech:['Mobile','Android Studio'],
+ d:'Aplikasi Android berbasis Kotlin untuk kolaborasi dan pembentukan tim antar mahasiswa lintas program studi: mencari mitra proyek, membagikan ide, dan berbagi keahlian secara terstruktur.',
+ l:'https://github.com/Irviean/MAHASISWA-COLLAB',ll:'Buka di GitHub',li:'brands fa-github',
+ im:['01-Splash-Screen','02-Welcome-Page','03-Login','04-Register','05-Beranda','06-Detail-Proyek','07-Opsi-Proyek','08-Edit-Kolaborasi','09-Profil-Saya','10-Edit-Profil'].map(x=>x+'.jpg')},
+{t:'Eco-Sort',c:'game',tag:'Game',k:'lap',tech:['Game','Unity'],
+ d:'Gim edukasi di Unity untuk meningkatkan kesadaran lingkungan. Pemain memilah sampah organik, anorganik, dan B3 ke kategori yang tepat dengan kontrol responsif dan sistem skor dinamis.',
+ l:'https://drive.google.com/drive/folders/1dUZRm0gYOuJkC_WuhpnTnkutCkq6H5PH?usp=sharing',ll:'Lihat di Google Drive',li:'brands fa-google-drive',im:['EcoSort-Game-Mockup.jpg']},
+{t:'Microteaching LIDM 2025',c:'video',tag:'Video',k:'lap',tech:['Video','CapCut'],
+ d:'Karya media pembelajaran digital untuk Lomba Inovasi Digital Mahasiswa 2025 divisi Microteaching Digital, tentang kesehatan mata: anatomi mata, bahaya gadget berlebihan, dan aturan durasi layar.',
+ l:'https://youtu.be/usesCC13_Jk',ll:'Tonton di YouTube',li:'brands fa-youtube',im:['01-Microteaching-LIDM2025.jpg']},
+{t:'Amin Yang Berbeda',c:'video',tag:'Video',k:'lap',tech:['Video','Videografer'],
+ d:'Film pendek tentang toleransi dan perbedaan keyakinan di tengah kehidupan kota, mengikuti dua individu yang berdoa dengan cara berbeda tetapi saling menghormati. Mencakup skenario, sinematografi, dan penyuntingan.',
+ l:'https://youtu.be/uB3YiOr5h9A',ll:'Tonton di YouTube',li:'brands fa-youtube',im:['02-AminYangBerbeda-Iranali.jpg']}];
+const orgs=[
+['1790080801050.jpg','Google Student Ambassador (GSA)','Duta Mahasiswa Google 2026, Politeknik Negeri Media Kreatif','2026','Terpilih dari 81.000 mahasiswa nasional dan diakui atas kepemimpinan dalam mengenalkan teknologi Google AI di lingkungan kampus.'],
+['1790224130934.jpg','HIMA Multimedia PoliMedia','Ketua Divisi Hubungan Masyarakat','2026','Dianugerahi sertifikat atas kepemimpinan dalam mengelola komunikasi publik, memperluas relasi eksternal, dan menyukseskan program himpunan.'],
+['1757129300901.jpg','Amuba 12','Ketua Divisi Logistik','2025','Memimpin tim logistik dan mengelola sumber daya pada proyek sosial AMUBA 12 agar seluruh rangkaian kegiatan berjalan lancar.'],
+['1757129705704.jpg','iMedia (Introduction of Multimedia) 2025','Staf Divisi Pendataan','2025','Berkontribusi pada pengelolaan dan administrasi data mahasiswa, memastikan pendataan peserta berjalan teliti dan lancar.']];
+const certs=[
+['1790080801050.jpg','Google Student Ambassador Class of 2026 - Certificate of Participation','Google','Tidak ada masa kedaluwarsa'],
+['1777947291642.jpg','Google for Education: Next-Level Google Tools Hacks & Must Have Google Certification','Google For Education','Tidak ada masa kedaluwarsa'],
+['1777947414019.jpg','Career Acceleration and Productivity with Gemini','Dicoding Indonesia','Berlaku s/d April 2029'],
+['1777947533230.jpg','Gemini Certified Student','Google For Education','Berlaku s/d April 2029'],
+['IMG_0269.JPG.jpeg','Play IT Hackathon UI/UX Design','Politeknik Negeri Malang','Tidak ada masa kedaluwarsa'],
+['python-essentials-1.jpg','Python Essentials 1 - Statement of Achievement','Cisco Networking Academy (OpenEDG Python Institute), Oktober 2025','Tidak ada masa kedaluwarsa']];
+const konten=[
+['Deep Research for the Thesis Grind',1080,608,'i'],['Pusing Nyari Kado Buat Bestie?',1080,608,'i'],['Capek Ngetik Keyword Satu-Satu?',1080,1376,'i'],['Capek Riset Tempat Nongkrong?',1080,1497,'i'],
+['Materi Kuliah atau Labirin?',1080,1342,'i'],['GSA 2026 Inauguration Recap',1080,608,'i'],['Latihan Ujian Animasi Unity',1080,608,'t'],['Kenalin, Gemini 3.5 Flash!',1080,608,'i'],
+['Cara Jadi WhatsApp Group Hero',1080,608,'t'],['Google I/O 2026 & Cara Kuliah',844,474,'i'],['Udah Apply Magang Tapi Gak Tembus?',1080,608,'i']];
+/* ===== RENDER ===== */
+const chip=a=>`<span class="chip"><i class="fa-${a[2]||'solid'} fa-${a[0]}"></i>${a[1]}</span>`;
+$('#sk').innerHTML=skills.map(chip).join('');$('#tl').innerHTML=tools.map(chip).join('');
+const cats=[['all','Semua proyek'],['website','Website'],['aplikasi','Aplikasi'],['game','Game'],['video','Video']];
+$('#flt').innerHTML=cats.map((c,i)=>`<button data-f="${c[0]}" class="${i?'':'on'}">${c[1]}</button>`).join('');
+$('#pg').innerHTML=projects.map(p=>`<article class="card pc tilt rv" data-c="${p.c}"><div class="car ${p.k}"><div class="trk">${p.im.map(f=>`<div><img src="${P(f)}" alt="${p.t}" loading="lazy" data-zoom="${p.t}"></div>`).join('')}</div><button class="arr l" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i></button><button class="arr r" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button><div class="dots"></div><span class="ptag">${p.tag}</span></div><div class="pb"><h3>${p.t}</h3><p>${p.d}</p><div class="pf"><div>${p.tech.map(t=>`<span class="chip">${t}</span>`).join('')}</div><a href="${p.l}" target="_blank" rel="noopener"><i class="fa-${p.li}"></i>${p.ll}</a></div></div></article>`).join('');
+$('#og').innerHTML=orgs.map(o=>`<article class="card org tilt rv"><div class="frame" data-zoom="${o[1]} - ${o[3]}" data-src="${P(o[0])}"><img src="${P(o[0])}" alt="${o[1]}" loading="lazy"><em>Klik untuk pratinjau</em></div><h3>${o[1]}</h3><div class="r">${o[2]} (${o[3]})</div><p>${o[4]}</p></article>`).join('');
+$('#cg').innerHTML=certs.map(c=>`<article class="card ci tilt rv"><div class="frame" data-zoom="${c[1]}" data-src="${P(c[0])}"><img src="${P(c[0])}" alt="${c[1]}" loading="lazy"><em>Pratinjau</em></div><h3>${c[1]}</h3><p>Penerbit: ${c[2]}</p><div class="v"><span>${c[3]}</span><i class="fa-solid fa-award"></i></div></article>`).join('');
+$('#kg').innerHTML=konten.map((k,i)=>{const f='konten-'+String(i+1).padStart(2,'0')+'.jpg';return `<article class="card kc tilt rv"><div class="frame" style="--r:${k[1]}/${k[2]}" data-zoom="${k[0]}" data-src="${P(f)}"><img src="${P(f)}" alt="${k[0]}" loading="lazy"><em><i class="fa-solid fa-magnifying-glass-plus"></i></em></div><div class="t"><b>${k[0]}</b><span><i class="fa-brands fa-${k[3]=='t'?'tiktok':'instagram'}"></i> ${k[3]=='t'?'TikTok':'Instagram'}</span></div></article>`}).join('');
+/* ===== NAV ===== */
+const mm=$('#mm');$('#burger').onclick=()=>mm.classList.toggle('open');$$('#mm a').forEach(a=>a.onclick=()=>mm.classList.remove('open'));
+const secs=$$('section[id]'),links=$$('#menu a');
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'}).observe&&secs.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+s.id))}),{rootMargin:'-45% 0px -50% 0px'}).observe(s));
+/* ===== REVEAL + COUNTER ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)});
+$$('[data-n]').forEach(el=>{const n=+el.dataset.n;let v=0;const t=setInterval(()=>{el.textContent=++v;if(v>=n)clearInterval(t)},120)});
+/* typing role */
+(()=>{const r=['Full Stack Developer','Web dan Mobile Developer','Video Editor dan Videographer'],el=$('#role');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let i=0,j=0,del=false;(function tick(){const w=r[i];el.textContent=w.slice(0,j)+'\u200b';if(!del&&j==w.length){del=true;return setTimeout(tick,1600)}if(del&&j==0){del=false;i=(i+1)%r.length}j+=del?-1:1;setTimeout(tick,del?35:70)})()})();
+/* ===== TILT ===== */
+if(matchMedia('(hover:hover)').matches)$$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;el.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-3px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+/* ===== FILTER ===== */
+$$('#flt button').forEach(b=>b.onclick=()=>{$$('#flt button').forEach(x=>x.classList.toggle('on',x==b));$$('.pc').forEach(c=>{const s=b.dataset.f=='all'||c.dataset.c==b.dataset.f;c.classList.toggle('hide',!s);if(s){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}})});
+/* ===== CAROUSEL ===== */
+$$('.car').forEach(car=>{const t=$('.trk',car),n=t.children.length,d=$('.dots',car);if(n<2){$$('.arr,.dots',car).forEach(x=>x.style.display='none');return}
+d.innerHTML='<i></i>'.repeat(n);const ds=[...d.children];ds[0].classList.add('on');
+t.addEventListener('scroll',()=>{const i=Math.round(t.scrollLeft/t.clientWidth);ds.forEach((x,k)=>x.classList.toggle('on',k==i))},{passive:true});
+$('.l',car).onclick=()=>t.scrollBy({left:-t.clientWidth,behavior:'smooth'});$('.r',car).onclick=()=>t.scrollBy({left:t.clientWidth,behavior:'smooth'})});
+/* ===== LIGHTBOX ===== */
+const lb=$('#lb');
+function openImg(s,t){$('#lbi').src=s;$('#lbt').textContent=t||'';lb.classList.add('open');document.body.style.overflow='hidden'}
+function closeImg(){lb.classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){openImg(z.dataset.src||z.src,z.dataset.zoom)}else if(e.target==lb||e.target.closest('#lb button'))closeImg()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeImg()});
+/* ===== ID CARD (tarik) ===== */
+(()=>{const c=$('#idc');let sx,sy,on=false;
+c.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY;c.classList.add('drag');c.classList.remove('back');c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx*.06}deg)`});
+const end=()=>{if(!on)return;on=false;c.classList.remove('drag');c.classList.add('back');c.style.transform=''};
+c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)})();
+/* ===== JARING 3D (canvas, halus) ===== */
+(()=>{const cv=$('#net'),x=cv.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let W,H,pts=[],mx=0,my=0,vis=true,a=0;
+function size(){const r=cv.parentElement.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+const n=W<700?45:90;pts=Array.from({length:n},()=>({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:(Math.random()-.5)*2}))}
+size();addEventListener('resize',size);
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/W-.5;my=(e.clientY-r.top)/H-.5});
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+(function draw(){requestAnimationFrame(draw);if(!vis)return;a+=.0018;x.clearRect(0,0,W,H);
+const ca=Math.cos(a+mx*.6),sa=Math.sin(a+mx*.6),sc=Math.min(W,H*1.3)*.55,p=pts.map(q=>{const X=q.x*ca-q.z*sa,Z=q.x*sa+q.z*ca,f=1/(2.6-Z);return{x:W/2+X*sc*f*1.6,y:H/2+(q.y+my*.25)*sc*f*1.1,f}});
+for(let i=0;i<p.length;i++){for(let j=i+1;j<p.length;j++){const dx=p[i].x-p[j].x,dy=p[i].y-p[j].y,d=Math.hypot(dx,dy);if(d<130){x.strokeStyle=`rgba(37,99,235,${(1-d/130)*.2})`;x.lineWidth=1;x.beginPath();x.moveTo(p[i].x,p[i].y);x.lineTo(p[j].x,p[j].y);x.stroke()}}
+x.fillStyle=`rgba(37,99,235,${.25+p[i].f*.2})`;x.beginPath();x.arc(p[i].x,p[i].y,1.2+p[i].f*1.6,0,7);x.fill()}})()})();
+/* ===== FORM (Web3Forms) ===== */
+const KEY='MASUKKAN_ACCESS_KEY_DI_SINI';
+$('#cf').addEventListener('submit',async e=>{e.preventDefault();if($('#bot').checked)return;
+const ok=$('#ok'),er=$('#er'),b=e.target.querySelector('button'),s=$('span',b);ok.classList.remove('show');er.classList.remove('show');
+if(KEY.startsWith('MASUKKAN')){er.textContent='Access Key belum diisi. Isi konstanta KEY di index.html.';er.classList.add('show');return}
+const o=s.textContent;b.disabled=true;s.textContent='Mengirim...';
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Pesan dari Portofolio - '+$('#nm').value,from_name:'Portofolio Irviean',name:$('#nm').value,email:$('#em').value,message:$('#ms').value})}),j=await r.json();
+if(r.ok&&j.success){ok.classList.add('show');e.target.reset();setTimeout(()=>ok.classList.remove('show'),8000)}else{er.textContent=j.message||'Pesan gagal terkirim. Coba lagi.';er.classList.add('show')}}
+catch(_){er.textContent='Tidak bisa terhubung ke server. Periksa koneksi internet lalu coba lagi.';er.classList.add('show')}
+b.disabled=false;s.textContent=o});
+</script>
 </body>
 </html>
