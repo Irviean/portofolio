@@ -380,25 +380,39 @@ if(fine)addEventListener('pointermove',e=>{const b=fig.getBoundingClientRect(),c
 else{fig.addEventListener('click',()=>{tap=!tap;target=tap?1:0})}
 hint.textContent=hintOff;
 (function loop(){requestAnimationFrame(loop);cur+=(target-cur)*.08;if(Math.abs(target-cur)<.001)cur=target;spy.style.opacity=cur;base.style.opacity=Math.min(1,(1-cur)*8);fig.style.transform=`scale(${1+cur*.03})`;const on=cur>.6;stage.classList.toggle('hero-on',on);hint.textContent=on?'Helm level 3 aktif':hintOff})()})();
-/* ===== UNDUH PDF: isi portofolio dijadikan PDF yang bisa diunduh (jsPDF) ===== */
+/* ===== UNDUH PDF: isi portofolio (teks + gambar) dijadikan PDF yang bisa diunduh (jsPDF) ===== */
 (()=>{const btn=$('#dl');if(!btn)return;const label=btn.innerHTML;
+const cache={};
+/* muat gambar, kecilkan, jadikan JPEG agar PDF tidak terlalu besar */
+const loadImg=(src,max=800)=>{const k=src+'|'+max;return cache[k]||(cache[k]=new Promise(res=>{const im=new Image();const t=setTimeout(()=>res(null),9000);
+im.onload=()=>{clearTimeout(t);try{const r=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*r),h=Math.round(im.height*r),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);res({d:c.toDataURL('image/jpeg',.74),ar:w/h})}catch(_){res(null)}};
+im.onerror=()=>{clearTimeout(t);res(null)};im.src=src}))};
 const loadPhoto=()=>new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=im.width;c.getContext('2d').drawImage(im,0,0,im.width,im.width,0,0,im.width,im.width);res(c.toDataURL('image/png'))}catch(_){res(null)}};im.onerror=()=>res(null);setTimeout(()=>res(null),4000);im.src='img/hero-blazer.png'});
 btn.onclick=async()=>{
 if(!window.jspdf){btn.textContent='PDF belum siap, coba lagi';setTimeout(()=>btn.innerHTML=label,2500);return}
-btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Menyiapkan PDF...';
+btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Memuat gambar...';
 try{
 const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),PW=210,PH=297,M=18,CW=PW-2*M;
-const blue=[37,99,235],ink=[11,27,58],mute=[85,101,127];let y=M;
+const blue=[37,99,235],ink=[11,27,58],mute=[85,101,127],line=[219,229,246];let y=M;
+/* daftar gambar per proyek: layar HP 4 gambar, layar lebar 3 gambar */
+const pimgs=projects.map(p=>p.im.slice(0,p.k=='phone'?4:3).map(f=>P(f)));
+const orgSrc=orgs.map(o=>P(o[0])),certSrc=certs.map(c=>P(c[0])),kSrc=konten.map((k,i)=>P('konten-'+String(i+1).padStart(2,'0')+'.jpg')),gsaSrc='img/gsa-profile.jpg';
+const [photo,PI,OI,CI,KI,gsa]=await Promise.all([loadPhoto(),
+Promise.all(pimgs.map(a=>Promise.all(a.map(f=>loadImg(f,700))))),
+Promise.all(orgSrc.map(f=>loadImg(f,1000))),Promise.all(certSrc.map(f=>loadImg(f,1000))),
+Promise.all(kSrc.map(f=>loadImg(f,600))),loadImg(gsaSrc,600)]);
+btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Menyusun PDF...';
 const need=h=>{if(y+h>PH-16){doc.addPage();y=M}};
 const text=(t,o={})=>{const {size=10,style='normal',color=ink,gap=1.4,indent=0,width=CW-indent,link}=o;
 doc.setFont('helvetica',style);doc.setFontSize(size);doc.setTextColor(...color);
 const lh=size*.3528*1.4;doc.splitTextToSize(String(t),width).forEach(l=>{need(lh);if(link)doc.textWithLink(l,M+indent,y+lh*.8,{url:link});else doc.text(l,M+indent,y+lh*.8);y+=lh});y+=gap};
-const sec=t=>{need(18);y+=5;doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...blue);doc.text(t.toUpperCase(),M,y+4);y+=6.5;doc.setDrawColor(...blue);doc.setLineWidth(.4);doc.line(M,y,M+CW,y);y+=3.5};
+const sec=(t,r=24)=>{need(r);y+=5;doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...blue);doc.text(t.toUpperCase(),M,y+4);y+=6.5;doc.setDrawColor(...blue);doc.setLineWidth(.4);doc.line(M,y,M+CW,y);y+=3.5};
+const put=(o,x,yy,w)=>{const h=w/o.ar;doc.addImage(o.d,'JPEG',x,yy,w,h);doc.setDrawColor(...line);doc.setLineWidth(.2);doc.rect(x,yy,w,h);return h};
 /* header */
-const photo=await loadPhoto(),HW=photo?CW-40:CW;
+const HW=photo?CW-40:CW;
 if(photo)doc.addImage(photo,'PNG',PW-M-34,M-2,34,34);
 text('Irviean Yoga Mahardika',{size:22,style:'bold',width:HW,gap:.5});
-text($('#role').dataset.base||'Full Stack Developer',{size:12,style:'bold',color:blue,width:HW,gap:2});
+text('Full Stack Developer',{size:12,style:'bold',color:blue,width:HW,gap:2});
 text($('.hero .lead').textContent,{size:10,color:mute,width:HW,gap:2});
 [['Email: yogam3091@gmail.com','mailto:yogam3091@gmail.com'],['LinkedIn: linkedin.com/in/irviean-yoga-mahardika-3698bb34b','https://www.linkedin.com/in/irviean-yoga-mahardika-3698bb34b'],['GitHub: github.com/Irviean','https://github.com/Irviean'],['Instagram: @irvieann_','https://www.instagram.com/irvieann_'],['Bogor, Indonesia',null]]
 .forEach(c=>text(c[0],{size:9,color:c[1]?blue:mute,link:c[1],width:HW,gap:.3}));
@@ -407,19 +421,27 @@ y=Math.max(y,M+36);
 sec('Tentang saya');text($('.about h3').textContent,{style:'bold',size:10.5,gap:.8});text($('.about p').textContent,{color:mute,size:9.5});
 sec('Keahlian dan tools');
 text('Keahlian: '+skills.map(x=>x[1]).join(', '),{size:9.5,gap:1});text('Tools: '+tools.map(x=>x[1]).join(', '),{size:9.5});
-/* proyek */
+/* proyek + gambar mockup */
 sec('Proyek pilihan');
-projects.forEach(p=>{need(26);text(p.t,{style:'bold',size:11,gap:.3});text(p.tag+'  |  '+p.tech.join(', '),{size:8.5,color:blue,gap:.8});text(p.d,{size:9.5,color:mute,gap:.6});text(p.l,{size:8.5,color:blue,link:p.l,gap:3.5})});
-/* organisasi */
-sec('Organisasi dan kepemimpinan');
-orgs.forEach(o=>{need(22);text(o[1],{style:'bold',size:11,gap:.3});text(o[2]+' ('+o[3]+')',{size:9,color:blue,gap:.8});text(o[4],{size:9.5,color:mute,gap:3.5})});
-/* sertifikasi */
-sec('Sertifikasi profesional');
-certs.forEach(c=>{need(18);text(c[1],{style:'bold',size:10,gap:.3});text('Penerbit: '+c[2],{size:9,color:mute,gap:.2});text(c[3],{size:9,color:blue,gap:3})});
+projects.forEach((p,pi)=>{{const im0=PI[pi].filter(Boolean);if(im0.length){const H0=p.k=='phone'?56:34,g0=3,w0=im0.map(o=>H0*o.ar),t0=w0.reduce((a,b)=>a+b,0)+g0*(im0.length-1);need(H0*Math.min(1,CW/t0)+40)}else need(30)}text(p.t,{style:'bold',size:11,gap:.3});text(p.tag+'  |  '+p.tech.join(', '),{size:8.5,color:blue,gap:.8});text(p.d,{size:9.5,color:mute,gap:.8});
+const im=PI[pi].filter(Boolean);
+if(im.length){const H=p.k=='phone'?56:34,g=3;const ws=im.map(o=>H*o.ar),tot=ws.reduce((a,b)=>a+b,0)+g*(im.length-1),sc=tot>CW?CW/tot:1;
+need(H*sc+4);let x=M;im.forEach((o,i)=>{put(o,x,y,ws[i]*sc);x+=ws[i]*sc+g});y+=H*sc+3}
+text(p.l,{size:8.5,color:blue,link:p.l,gap:4})});
+/* kartu 2 kolom: gambar di atas, teks di bawah */
+const cw2=(CW-6)/2;
+const pairs=(items,reserve)=>{for(let i=0;i<items.length;i+=2){const row=items.slice(i,i+2);need(reserve);const y0=y;let ymax=y0;
+row.forEach((it,c)=>{const x=M+c*(cw2+6);y=y0;if(it.img)y+=put(it.img,x,y0,cw2)+2;it.lines.forEach(l=>text(l[0],Object.assign({indent:c*(cw2+6),width:cw2},l[1])));ymax=Math.max(ymax,y)});y=ymax+3}};
+sec('Organisasi dan kepemimpinan',112);
+pairs(orgs.map((o,i)=>({img:OI[i],lines:[[o[1],{style:'bold',size:10.5,gap:.3}],[o[2]+' ('+o[3]+')',{size:8.5,color:blue,gap:.6}],[o[4],{size:8.5,color:mute,gap:0}]]})),100);
+sec('Sertifikasi profesional',104);
+pairs(certs.map((c,i)=>({img:CI[i],lines:[[c[1],{style:'bold',size:9.5,gap:.3}],['Penerbit: '+c[2],{size:8.5,color:mute,gap:.2}],[c[3],{size:8.5,color:blue,gap:0}]]})),92);
 /* konten */
-sec('Karya konten Google Student Ambassador 2026');
-text($('.gsa p').textContent,{size:9.5,color:mute,gap:1.5});
-konten.forEach(k=>text('- '+k[0]+'  ('+(k[3]=='t'?'TikTok':'Instagram')+')',{size:9.5,gap:.6}));
+sec('Karya konten Google Student Ambassador 2026',70);
+{const tw=gsa?38:0;need(gsa?tw/gsa.ar+4:10);const y0=y;if(gsa)put(gsa,M,y0,tw);y=y0;text($('.gsa p').textContent,{size:9.5,color:mute,indent:tw?tw+5:0,width:CW-(tw?tw+5:0),gap:1.5});y=Math.max(y,y0+(gsa?tw/gsa.ar:0))+3}
+const kw=(CW-9)/4;
+for(let i=0;i<konten.length;i+=4){const row=konten.slice(i,i+4);const hs=row.map((k,c)=>KI[i+c]?kw/KI[i+c].ar:kw*.56),H=Math.max(...hs);need(H+12);const y0=y;
+row.forEach((k,c)=>{const x=M+c*(kw+3);if(KI[i+c])put(KI[i+c],x,y0,kw);y=y0+hs[c]+1.5;text(k[0]+' ('+(k[3]=='t'?'TikTok':'Instagram')+')',{size:7.5,indent:c*(kw+3),width:kw,gap:0})});y=y0+H+9}
 /* nomor halaman */
 const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...mute);doc.text('Portofolio Irviean Yoga Mahardika  |  Halaman '+i+' dari '+n,PW/2,PH-8,{align:'center'})}
 doc.save('Portofolio-Irviean-Yoga-Mahardika.pdf');
