@@ -65,7 +65,15 @@ header.hide-nav{transform:translateY(-100%)}
 .stage.hero-on:before{background:linear-gradient(145deg,#8f9b73,#3f4a30);transform:scale(1.04)}
 .fig{position:relative;width:min(21rem,78%);margin-bottom:1.5rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fig img{width:100%;height:auto;display:block;pointer-events:none;filter:drop-shadow(0 22px 24px rgba(11,27,58,.28))}
+.fig{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fig img{transition:opacity .3s ease .12s,filter .3s}
+.fig img:first-child{transition:opacity .14s ease}
 .fig img+img{position:absolute;inset:0;height:100%;object-fit:contain;object-position:50% 100%;opacity:0}
+.fig.on{transform:scale(1.03)}
+.fig.on img:first-child{opacity:0}
+.fig.on img+img{opacity:1}
+.fig.flash img+img{animation:lvl .6s ease-out}
+@keyframes lvl{0%{filter:brightness(2.4) saturate(.4) drop-shadow(0 0 18px rgba(255,255,255,.9))}100%{filter:brightness(1) drop-shadow(0 22px 24px rgba(11,27,58,.28))}}
 .hint{position:absolute;bottom:-.2rem;left:50%;translate:-50% 0;font-size:.78rem;color:var(--mute);white-space:nowrap;transition:color .3s}
 .stage.hero-on .hint{color:#4b5a36;font-weight:600}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{min-height:26rem;order:-1}.hero{padding-top:6.5rem}}
@@ -296,7 +304,7 @@ const projects=[
 {t:'Aplikasi Edukasi Budaya Pawitra',c:'aplikasi',tag:'Aplikasi',k:'phone',tech:['Flutter','Mobile'],
  d:'Aplikasi mobile dan web interaktif untuk mengenalkan budaya Jawa kepada generasi muda. Dibangun dengan Flutter dan Dart, berisi materi Aksara Jawa, Wayang, dan Gamelan, kuis real-time, kalkulator weton, serta kutipan dari Quotable API.',
  l:'https://irviean.github.io/Pawitra-Budaya/',ll:'Buka di GitHub',li:'brands fa-github',
- im:['awal','regis','lgin','materi','detail','kuis','kalku','ttl','profil-saya','edit'].map(x=>x+'.jpg')},
+ im:['awal','regis','lgin','materi','detail','kuis','kalku','ttl','pawitra-profil','edit'].map(x=>x+'.jpg')},
 {t:'StayEase',c:'website',tag:'Website',k:'lap',tech:['Laravel','UI/UX'],
  d:'Aplikasi web pemesanan akomodasi dan manajemen penginapan berbasis Laravel. Pengguna dapat menjelajahi kamar, memfilter fasilitas, melihat harga real-time, dan menyelesaikan pemesanan dengan transaksi yang aman.',
  l:'https://drive.google.com/drive/folders/1GrzaBLcCH3EzQN6Sf6ua26W3wv7kPlgx?hl=ID',ll:'Lihat di Google Drive',li:'brands fa-google-drive',
@@ -376,13 +384,15 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')closeImg()});
 /* ===== TIKTOK (isi link untuk menampilkan tombol dan ikon di footer) ===== */
 const TIKTOK='https://www.tiktok.com/@agoykah?_r=1&_t=ZS-9Bt69t73upZ';
 if(TIKTOK){const t=$('#tt');t.href=TIKTOK;t.hidden=false;$('#fs').insertAdjacentHTML('beforeend',`<a href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>`)}
-/* ===== FOTO HERO: makin dekat kursor, makin berubah jadi gaya PUBG (helm level 3) ===== */
-(()=>{const fig=$('#fig'),base=fig.firstElementChild,spy=$('#spy'),stage=$('#stage'),hint=$('#hint');let target=0,cur=0,tap=false;
+/* ===== FOTO HERO: kursor mendekat -> ganti ke gaya PUBG (helm level 3), kursor menjauh -> kembali ===== */
+(()=>{const fig=$('#fig'),stage=$('#stage'),hint=$('#hint');let on=false;
 const fine=matchMedia('(hover:hover)').matches;
 const hintOff=fine?'Dekatkan kursor ke foto':'Sentuh foto untuk pasang helm level 3';
-if(fine)addEventListener('pointermove',e=>{const b=fig.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,d=Math.hypot(e.clientX-cx,e.clientY-cy),r0=b.width*.35,r1=b.width*1.35;target=Math.max(0,Math.min(1,1-(d-r0)/(r1-r0)))});
-else{hint.textContent=hintOff;fig.addEventListener('click',()=>{tap=!tap;target=tap?1:0})}
-(function loop(){requestAnimationFrame(loop);cur+=(target-cur)*.08;if(Math.abs(target-cur)<.001)cur=target;spy.style.opacity=cur;base.style.opacity=1-cur;fig.style.transform=`scale(${1+cur*.03})`;const on=cur>.6;stage.classList.toggle('hero-on',on);hint.textContent=on?'Helm level 3 aktif':hintOff})()})();
+function set(v){if(v===on)return;on=v;fig.classList.toggle('on',on);stage.classList.toggle('hero-on',on);hint.textContent=on?'Helm level 3 aktif':hintOff;if(on){fig.classList.remove('flash');void fig.offsetWidth;fig.classList.add('flash')}}
+hint.textContent=hintOff;
+if(fine)addEventListener('pointermove',e=>{const b=fig.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,d=Math.hypot(e.clientX-cx,e.clientY-cy),w=b.width;
+if(!on&&d<w*.7)set(true);else if(on&&d>w*1.0)set(false)});
+else fig.addEventListener('click',()=>set(!on))})();
 /* ===== JARING 3D (canvas, halus) ===== */
 (()=>{const cv=$('#net'),x=cv.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 let W,H,pts=[],mx=0,my=0,vis=true,a=0;
