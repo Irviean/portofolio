@@ -61,12 +61,13 @@ header.hide-nav{transform:translateY(-100%)}
 .stats span{font-size:.82rem;color:var(--mute)}
 .stage{position:relative;display:grid;place-items:end center;min-height:32rem;align-self:end}
 .stage:before{content:"";position:absolute;bottom:1.5rem;width:min(24rem,90%);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,var(--sky),var(--blue));transition:background .6s,transform .6s}
-.stage.hero-on:before{background:linear-gradient(145deg,#6aa0f5,#1d3fbf);transform:scale(1.04)}
+/* mode PUBG: lingkaran berubah jadi nuansa olive/militer */
+.stage.hero-on:before{background:linear-gradient(145deg,#8f9b73,#3f4a30);transform:scale(1.04)}
 .fig{position:relative;width:min(21rem,78%);margin-bottom:1.5rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fig img{width:100%;height:auto;display:block;pointer-events:none;filter:drop-shadow(0 22px 24px rgba(11,27,58,.28))}
-.fig img+img{position:absolute;inset:0;opacity:0}
+.fig img+img{position:absolute;inset:0;height:100%;object-fit:contain;object-position:50% 100%;opacity:0}
 .hint{position:absolute;bottom:-.2rem;left:50%;translate:-50% 0;font-size:.78rem;color:var(--mute);white-space:nowrap;transition:color .3s}
-.stage.hero-on .hint{color:var(--blue);font-weight:600}
+.stage.hero-on .hint{color:#4b5a36;font-weight:600}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{min-height:26rem;order:-1}.hero{padding-top:6.5rem}}
 /* cards */
 .card{background:#fff;border:1px solid var(--line);border-radius:1rem;transition:box-shadow .25s,border-color .25s}
@@ -211,7 +212,7 @@ footer p{max-width:22rem}
 <div class="stats"><div><b data-n="7">0</b><span>Proyek</span></div><div><b data-n="6">0</b><span>Sertifikat</span></div><div><b data-n="4">0</b><span>Organisasi</span></div></div>
 </div>
 <div class="stage" id="stage">
-<div class="fig" id="fig"><img src="img/irviean-hero.png" alt="Irviean Yoga Mahardika"><img src="img/irviean-spidey.png" alt="" aria-hidden="true" id="spy"></div>
+<div class="fig" id="fig"><img src="img/irviean-hero.png" alt="Irviean Yoga Mahardika"><img src="img/irviean-pubg.png" alt="" aria-hidden="true" id="spy"></div>
 <span class="hint" id="hint">Dekatkan kursor ke foto</span>
 </div>
 </div>
@@ -375,12 +376,13 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')closeImg()});
 /* ===== TIKTOK (isi link untuk menampilkan tombol dan ikon di footer) ===== */
 const TIKTOK='https://www.tiktok.com/@agoykah?_r=1&_t=ZS-9Bt69t73upZ';
 if(TIKTOK){const t=$('#tt');t.href=TIKTOK;t.hidden=false;$('#fs').insertAdjacentHTML('beforeend',`<a href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>`)}
-/* ===== FOTO HERO: makin dekat kursor, jaket makin berubah jadi kostum ===== */
-(()=>{const fig=$('#fig'),spy=$('#spy'),stage=$('#stage'),hint=$('#hint');let target=0,cur=0,tap=false;
+/* ===== FOTO HERO: makin dekat kursor, makin berubah jadi gaya PUBG (helm level 3) ===== */
+(()=>{const fig=$('#fig'),base=fig.firstElementChild,spy=$('#spy'),stage=$('#stage'),hint=$('#hint');let target=0,cur=0,tap=false;
 const fine=matchMedia('(hover:hover)').matches;
+const hintOff=fine?'Dekatkan kursor ke foto':'Sentuh foto untuk pasang helm level 3';
 if(fine)addEventListener('pointermove',e=>{const b=fig.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,d=Math.hypot(e.clientX-cx,e.clientY-cy),r0=b.width*.35,r1=b.width*1.35;target=Math.max(0,Math.min(1,1-(d-r0)/(r1-r0)))});
-else{hint.textContent='Sentuh foto untuk berganti kostum';fig.addEventListener('click',()=>{tap=!tap;target=tap?1:0})}
-(function loop(){requestAnimationFrame(loop);cur+=(target-cur)*.08;if(Math.abs(target-cur)<.001)cur=target;spy.style.opacity=cur;fig.style.transform=`scale(${1+cur*.03})`;const on=cur>.6;stage.classList.toggle('hero-on',on);hint.textContent=on?'Kostum Spider-Man aktif':(fine?'Dekatkan kursor ke foto':'Sentuh foto untuk berganti kostum')})()})();
+else{hint.textContent=hintOff;fig.addEventListener('click',()=>{tap=!tap;target=tap?1:0})}
+(function loop(){requestAnimationFrame(loop);cur+=(target-cur)*.08;if(Math.abs(target-cur)<.001)cur=target;spy.style.opacity=cur;base.style.opacity=1-cur;fig.style.transform=`scale(${1+cur*.03})`;const on=cur>.6;stage.classList.toggle('hero-on',on);hint.textContent=on?'Helm level 3 aktif':hintOff})()})();
 /* ===== JARING 3D (canvas, halus) ===== */
 (()=>{const cv=$('#net'),x=cv.getContext('2d');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 let W,H,pts=[],mx=0,my=0,vis=true,a=0;
