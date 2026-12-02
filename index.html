@@ -26,7 +26,7 @@ section{padding:5.5rem 0}
 .sec-h h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:700}
 .sec-h p{color:var(--mute);margin-top:.6rem}
 /* nav */
-header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:transform .35s ease;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:4.2rem;gap:1rem}
 .logo{display:flex;align-items:center;gap:.6rem;font-family:Sora;font-weight:700}
 .logo i{width:2rem;height:2rem;border-radius:.5rem;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.8rem}
@@ -36,6 +36,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.8
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:.6rem;font-weight:600;font-size:.92rem;border:1px solid var(--blue);background:var(--blue);color:#fff;transition:.2s}
 .btn:hover{background:var(--blue-d);transform:translateY(-1px);box-shadow:0 8px 20px -8px rgba(37,99,235,.6)}
 .btn.o{background:#fff;color:var(--blue)}.btn.o:hover{background:var(--mist);box-shadow:none}
+header.hide-nav{transform:translateY(-100%)}
 #burger{display:none;background:none;border:0;font-size:1.3rem;color:var(--ink);padding:.4rem}
 #mm{display:none;background:#fff;border-top:1px solid var(--line);padding:.8rem 1.5rem;flex-direction:column}
 #mm a{padding:.7rem 0;color:var(--mute);font-weight:500}
@@ -74,6 +75,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.8
 .about{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem}
 .about .card{padding:2rem}
 .about p{color:var(--mute);font-size:.95rem}
+.about .card:first-child{display:flex;flex-direction:column;justify-content:center}
 .meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
 .meta span,.chip{font-size:.78rem;font-weight:500;padding:.3rem .75rem;border-radius:99px;background:var(--mist);color:var(--blue-d);border:1px solid var(--line)}
 .skills{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
@@ -122,8 +124,9 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.8
 .frame:hover img{transform:scale(1.05)}
 .frame em{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,27,58,.55);color:#fff;font-style:normal;font-size:.85rem;font-weight:600;opacity:0;transition:.25s}
 .frame:hover em{opacity:1}
-.ci{padding:1.1rem}.ci h3{font-size:.98rem;margin-bottom:.3rem}.ci p{font-size:.8rem;color:var(--mute)}
-.ci .v{margin-top:.7rem;color:var(--blue);font-size:.78rem;font-weight:600;display:flex;justify-content:space-between}
+.ci{padding:1.1rem;display:flex;flex-direction:column}.ci h3{font-size:.98rem;margin-bottom:.3rem}.ci p{font-size:.8rem;color:var(--mute)}
+.ci .v{margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line);color:var(--blue);font-size:.8rem;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.ci p{margin-bottom:.9rem}
 .org{padding:1.5rem}.org h3{font-size:1.2rem}.org .r{color:var(--blue);font-weight:600;font-size:.9rem;margin:.3rem 0 .7rem}.org p{font-size:.88rem;color:var(--mute)}
 /* konten */
 .gsa{display:grid;grid-template-columns:auto 1fr;gap:2.4rem;align-items:center;padding:2rem;margin-bottom:2rem}
@@ -158,7 +161,7 @@ footer p{max-width:22rem}
 .fs a{width:2.6rem;height:2.6rem;border-radius:.6rem;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;color:#fff;transition:.2s}
 .fs a:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-3px)}
 .fb{border-top:1px solid rgba(255,255,255,.12);padding:1.2rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.82rem}
-.fb a{color:#fff;display:inline-flex;gap:.5rem;align-items:center}.fb a:hover{color:var(--sky)}
+
 .fo{display:inline-flex;gap:.5rem;align-items:center;margin-top:1.1rem;font-size:.82rem;color:#fff}
 .fo b{width:.5rem;height:.5rem;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.2)}
 @media(max-width:800px){.fg{grid-template-columns:1fr;gap:2rem}}
@@ -170,6 +173,8 @@ footer p{max-width:22rem}
 #lb figcaption{color:#dbe5f6;margin-top:.8rem;font-size:.88rem;text-align:center}
 #lb button{position:absolute;top:1rem;right:1rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#fff;color:var(--ink)}
 /* reveal */
+.wig{animation:wig .7s ease}
+@keyframes wig{0%,100%{rotate:0deg}20%{rotate:-1.8deg}40%{rotate:1.5deg}60%{rotate:-1deg}80%{rotate:.5deg}}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
@@ -218,7 +223,7 @@ footer p{max-width:22rem}
 <div class="card tilt rv"><h3 style="font-size:1.3rem;margin-bottom:1rem">Pengembang full-stack yang kreatif dan antusias di web 3D</h3>
 <p>Mahasiswa aktif semester 5 D4 Teknologi Rekayasa Multimedia di Politeknik Negeri Media Kreatif. Saya berfokus pada Teknologi Informasi, Jaringan Komputer, dan Media Digital Interaktif, dengan fondasi teknis dan kreativitas berbasis industri. Pengalaman sebagai Google Student Ambassador 2026 melatih saya mengelola alur kerja proyek, beradaptasi dengan teknologi baru, dan berkomunikasi dalam tim. Saya didukung sertifikasi Dicoding, pemahaman jaringan dari Cisco Networking Academy, dan penguasaan Git/GitHub, dan siap berkontribusi lewat program magang di perusahaan Anda.</p>
 <div class="meta"><span><i class="fa-solid fa-location-dot"></i> Bogor, Indonesia</span><span>Terbuka untuk magang dan kolaborasi</span></div></div>
-<div class="card tilt rv" style="padding:1rem"><img src="img/Gemini_Generated_Image_poeprqpoeprqpoep.jfif" alt="Foto profil" style="border-radius:.7rem;aspect-ratio:4/5;object-fit:cover;object-position:top;width:100%"></div>
+<div class="card tilt rv" style="padding:1rem"><img src="img/Gemini_Generated_Image_poeprqpoeprqpoep.jfif" alt="Foto profil" style="border-radius:.7rem;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%;width:100%"></div>
 </div>
 <div class="skills" id="skills">
 <div class="card rv" style="padding:1.6rem"><h3>Keahlian</h3><div class="chips" id="sk"></div></div>
@@ -255,8 +260,8 @@ footer p{max-width:22rem}
 <p>Punya tawaran magang, proyek menarik, atau ingin berdiskusi? Kirim pesan dan saya akan membalas secepatnya.</p>
 <form id="cf">
 <input type="checkbox" id="bot" style="display:none" tabindex="-1" autocomplete="off">
-<div class="two"><div><label for="nm">Nama</label><input id="nm" required placeholder="Ahmad Subagja"></div><div><label for="em">Email</label><input id="em" type="email" required placeholder="ahmad@example.com"></div></div>
-<div><label for="ms">Pesan</label><textarea id="ms" rows="4" required placeholder="Tulis pesan atau tawaran Anda"></textarea></div>
+<div class="two"><div><label for="nm">Nama</label><input id="nm" required placeholder="Masukkan nama Anda"></div><div><label for="em">Email</label><input id="em" type="email" required placeholder="Masukkan email Anda"></div></div>
+<div><label for="ms">Pesan</label><textarea id="ms" rows="4" required placeholder="Masukkan pesan Anda"></textarea></div>
 <button class="btn" type="submit" style="justify-content:center"><span>Kirim pesan</span><i class="fa-solid fa-paper-plane"></i></button>
 </form>
 <div class="msg ok" id="ok">Terima kasih, pesan Anda sudah terkirim.</div>
@@ -275,7 +280,7 @@ footer p{max-width:22rem}
 <span><i class="fa-solid fa-location-dot" style="width:1.2rem;text-align:center;color:var(--sky);margin-right:.7rem"></i>Bogor, Indonesia</span>
 <div class="fs" id="fs"><a href="mailto:yogam3091@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a><a href="https://www.linkedin.com/in/irviean-yoga-mahardika-3698bb34b" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><a href="https://github.com/Irviean" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a href="https://www.instagram.com/irvieann_?stkn=MXdqc25kcHV0MW1qZw==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></div>
 </div></div>
-<div class="fb"><span>&copy; 2026 Irviean Yoga Mahardika. Semua hak dilindungi.</span><a href="#top">Kembali ke atas <i class="fa-solid fa-arrow-up"></i></a></div>
+<div class="fb"><span>&copy; 2026 Irviean Yoga Mahardika. Semua hak dilindungi.</span><a href="#top" class="btn">Kembali ke atas <i class="fa-solid fa-arrow-up"></i></a></div>
 </div></footer>
 
 <div id="lb"><button aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button><figure><img id="lbi" alt=""><figcaption id="lbt"></figcaption></figure></div>
@@ -339,6 +344,7 @@ $('#cg').innerHTML=certs.map(c=>`<article class="card ci tilt rv"><div class="fr
 $('#kg').innerHTML=konten.map((k,i)=>{const f='konten-'+String(i+1).padStart(2,'0')+'.jpg';return `<article class="card kc tilt rv"><div class="frame" style="--r:${k[1]}/${k[2]}" data-zoom="${k[0]}" data-src="${P(f)}"><img src="${P(f)}" alt="${k[0]}" loading="lazy"><em><i class="fa-solid fa-magnifying-glass-plus"></i></em></div><div class="t"><b>${k[0]}</b><span><i class="fa-brands fa-${k[3]=='t'?'tiktok':'instagram'}"></i> ${k[3]=='t'?'TikTok':'Instagram'}</span></div></article>`}).join('');
 /* ===== NAV ===== */
 const mm=$('#mm');$('#burger').onclick=()=>mm.classList.toggle('open');$$('#mm a').forEach(a=>a.onclick=()=>mm.classList.remove('open'));
+let lastY=scrollY;const hd=$('header');addEventListener('scroll',()=>{const y=scrollY;if(mm.classList.contains('open')){lastY=y;return}if(y>lastY+6&&y>90)hd.classList.add('hide-nav');else if(y<lastY-6||y<90)hd.classList.remove('hide-nav');lastY=y},{passive:true});
 const secs=$$('section[id]'),links=$$('#menu a');
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'}).observe&&secs.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+s.id))}),{rootMargin:'-45% 0px -50% 0px'}).observe(s));
 /* ===== REVEAL + COUNTER ===== */
@@ -349,6 +355,10 @@ $$('[data-n]').forEach(el=>{const n=+el.dataset.n;let v=0;const t=setInterval(()
 (()=>{const r=['Full Stack Developer','Web dan Mobile Developer','Video Editor dan Videographer'],el=$('#role');if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let i=0,j=0,del=false;(function tick(){const w=r[i];el.textContent=w.slice(0,j)+'\u200b';if(!del&&j==w.length){del=true;return setTimeout(tick,1600)}if(del&&j==0){del=false;i=(i+1)%r.length}j+=del?-1:1;setTimeout(tick,del?35:70)})()})();
 /* ===== TILT ===== */
 if(matchMedia('(hover:hover)').matches)$$('.tilt').forEach(el=>{el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;el.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-3px)`});el.addEventListener('pointerleave',()=>el.style.transform='')});
+/* ===== GOYANG: kartu proyek dan sertifikat bergoyang saat kursor mendekat ===== */
+if(matchMedia('(hover:hover)').matches){const cs=$$('.pc,.ci');let raf=0,px=0,py=0;
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;cs.forEach(c=>{if(!c.offsetParent)return;const b=c.getBoundingClientRect();if(b.bottom<-100||b.top>innerHeight+100)return;const d=Math.hypot(Math.max(b.left-px,0,px-b.right),Math.max(b.top-py,0,py-b.bottom));if(d<90&&!c._n){c._n=true;c.classList.remove('wig');void c.offsetWidth;c.classList.add('wig')}else if(d>170)c._n=false})})});
+document.addEventListener('animationend',e=>e.target.classList.remove('wig'))}
 /* ===== FILTER ===== */
 $$('#flt button').forEach(b=>b.onclick=()=>{$$('#flt button').forEach(x=>x.classList.toggle('on',x==b));$$('.pc').forEach(c=>{const s=b.dataset.f=='all'||c.dataset.c==b.dataset.f;c.classList.toggle('hide',!s);if(s){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}})});
 /* ===== CAROUSEL ===== */
@@ -363,7 +373,7 @@ function closeImg(){lb.classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){openImg(z.dataset.src||z.src,z.dataset.zoom)}else if(e.target==lb||e.target.closest('#lb button'))closeImg()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeImg()});
 /* ===== TIKTOK (isi link untuk menampilkan tombol dan ikon di footer) ===== */
-const TIKTOK='';
+const TIKTOK='https://www.tiktok.com/@agoykah?_r=1&_t=ZS-9Bt69t73upZ';
 if(TIKTOK){const t=$('#tt');t.href=TIKTOK;t.hidden=false;$('#fs').insertAdjacentHTML('beforeend',`<a href="${TIKTOK}" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>`)}
 /* ===== FOTO HERO: makin dekat kursor, jaket makin berubah jadi kostum ===== */
 (()=>{const fig=$('#fig'),spy=$('#spy'),stage=$('#stage'),hint=$('#hint');let target=0,cur=0,tap=false;
